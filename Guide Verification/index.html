@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>झारखंड पर्यटन - Guide Verification System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="geometric-bg">
+        <div class="circle-shape circle-1"></div>
+        <div class="circle-shape circle-2"></div>
+        <div class="rectangle-shape rect-1"></div>
+        <div class="rectangle-shape rect-2"></div>
+        <div class="paisley-pattern"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="nav-brand">
+            <div class="mandala-logo">
+                <div class="mandala-center">✦</div>
+                <div class="mandala-rings"></div>
+            </div>
+            <div class="brand-text">
+                <h1>झारखंड पर्यटन</h1>
+                <p>Jharkhand Tourism Guide Verification</p>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <a href="#home" class="nav-item">Home</a>
+            <a href="#guides" class="nav-item">Verified Guides</a>
+            <a href="#register" class="nav-item">Register</a>
+            <a href="#verify" class="nav-item">Verify Certificate</a>
+            <a href="admin.html" class="nav-item admin-btn">Admin Panel</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2 class="hero-title">Welcome to Jharkhand Tourism</h2>
+                <p class="hero-subtitle">झारखंड की प्राकृतिक सुंदरता का अनुभव करें</p>
+                <p class="hero-description">Discover certified local guides across Jharkhand's beautiful destinations</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalGuides">0</div>
+                        <div class="stat-label">Verified Guides</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalLocations">0</div>
+                        <div class="stat-label">Locations</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalCertificates">0</div>
+                        <div class="stat-label">Certificates</div>
+                    </div>
+                </div>
+                <button class="cta-button" onclick="scrollToSection('guides')">
+                    Explore Verified Guides
+                </button>
+            </div>
+        </section>
+
+        <section id="guides" class="guides-section">
+            <div class="section-header">
+                <h2 class="section-title">Verified Tour Guides</h2>
+                <p class="section-subtitle">Certified guides from across Jharkhand's pristine destinations</p>
+            </div>
+            
+            <div class="filter-controls">
+                <div class="search-wrapper">
+                    <input type="text" id="searchGuides" class="search-input" placeholder="Search guides by name, location, or specialization...">
+                    <button class="search-btn" onclick="searchGuides()">Search</button>
+                </div>
+                
+                <div class="location-filters">
+                    <button class="filter-btn active" data-location="all">All Locations</button>
+                    <button class="filter-btn" data-location="Netarhat">Netarhat</button>
+                    <button class="filter-btn" data-location="Deoghar">Deoghar</button>
+                    <button class="filter-btn" data-location="Ranchi">Ranchi</button>
+                    <button class="filter-btn" data-location="Hazaribag">Hazaribag</button>
+                    <button class="filter-btn" data-location="Dhanbad">Dhanbad</button>
+                    <button class="filter-btn" data-location="Patratu">Patratu</button>
+                    <button class="filter-btn" data-location="Rajrappa">Rajrappa</button>
+                </div>
+            </div>
+
+            <div id="guidesList" class="guides-grid">
+                <!-- Guides populated by JavaScript -->
+            </div>
+        </section>
+
+        <section id="register" class="register-section">
+            <div class="section-header">
+                <h2 class="section-title">Register as Tour Guide</h2>
+                <p class="section-subtitle">Join our network of certified Jharkhand tourism guides</p>
+            </div>
+            
+            <div class="registration-container">
+                <form id="guideRegistrationForm" class="registration-form">
+                    <!-- Step 1: Personal Information -->
+                    <div class="form-step active" id="step1">
+                        <h3 class="step-title">Personal Information</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name (पूरा नाम) *</label>
+                                <input type="text" id="guideName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address *</label>
+                                <input type="email" id="guideEmail" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input type="tel" id="guidePhone" required maxlength="10" pattern="[0-9]{10}">
+                            </div>
+                            <div class="form-group">
+                                <label>Primary Location *</label>
+                                <select id="guideLocation" required>
+                                    <option value="">Select Location</option>
+                                    <option value="Netarhat">Netarhat</option>
+                                    <option value="Deoghar">Deoghar</option>
+                                    <option value="Dhanbad">Dhanbad</option>
+                                    <option value="Hazaribag">Hazaribag</option>
+                                    <option value="Ranchi">Ranchi</option>
+                                    <option value="Patratu">Patratu</option>
+                                    <option value="Giridih">Giridih</option>
+                                    <option value="Parasnath">Parasnath</option>
+                                    <option value="Rajrappa">Rajrappa</option>
+                                    <option value="Palamu">Palamu</option>
+                                    <option value="Garhwa">Garhwa</option>
+                                    <option value="Latehar">Latehar</option>
+                                    <option value="Jamshedpur">Jamshedpur</option>
+                                    <option value="Bokaro">Bokaro</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Aadhar Number (आधार संख्या) *</label>
+                                <input type="text" id="guideAadhar" required maxlength="12" pattern="[0-9]{12}" placeholder="Enter 12-digit Aadhar number">
+                                <small>Enter your 12-digit Aadhar number for verification</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number on Aadhar *</label>
+                                <input type="tel" id="guideAadharPhone" required maxlength="10" pattern="[0-9]{10}" placeholder="Phone linked to Aadhar">
+                                <small>OTP will be sent to this number</small>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="next-btn" onclick="proceedToOTP()">
+                            Send OTP for Verification
+                        </button>
+                    </div>
+
+                    <!-- Step 2: OTP Verification -->
+                    <div class="form-step" id="step2">
+                        <h3 class="step-title">OTP Verification</h3>
+                        
+                        <div class="otp-container">
+                            <div class="otp-info">
+                                <p>An OTP has been sent to <strong id="otpPhoneDisplay"></strong></p>
+                                <p class="otp-subtitle">Please enter the 6-digit code below</p>
+                            </div>
+                            
+                            <div class="otp-inputs">
+                                <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]">
+                                <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]">
+                                <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]">
+                                <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]">
+                                <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]">
+                                <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]">
+                            </div>
+                            
+                            <div class="otp-actions">
+                                <button type="button" class="resend-btn" onclick="resendOTP()" disabled>
+                                    <span id="resendTimer">Resend OTP (60s)</span>
+                                </button>
+                                <button type="button" class="verify-btn" onclick="verifyOTP()">
+                                    Verify OTP
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Professional Information -->
+                    <div class="form-step" id="step3">
+                        <h3 class="step-title">Professional Information</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Years of Experience *</label>
+                                <input type="number" id="guideExperience" min="0" max="50" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Specialization *</label>
+                                <select id="guideSpecialization" required>
+                                    <option value="">Select Specialization</option>
+                                    <option value="Wildlife & Nature">Wildlife & Nature</option>
+                                    <option value="Tribal Culture">Tribal Culture</option>
+                                    <option value="Adventure Sports">Adventure Sports</option>
+                                    <option value="Religious Tourism">Religious Tourism</option>
+                                    <option value="Historical Sites">Historical Sites</option>
+                                    <option value="Waterfalls & Hills">Waterfalls & Hills</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Languages Spoken (भाषाएं) *</label>
+                            <input type="text" id="guideLanguages" placeholder="e.g., Hindi, English, Bengali, Santali, Ho" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>About Your Services</label>
+                            <textarea id="guideDescription" rows="4" placeholder="Describe your tour services, expertise, and what makes you unique..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            Submit Registration
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="verify" class="verify-section">
+            <div class="section-header">
+                <h2 class="section-title">Verify Certificate</h2>
+                <p class="section-subtitle">Check the authenticity of guide certificates</p>
+            </div>
+            
+            <div class="verify-container">
+                <div class="verify-form">
+                    <input type="text" id="certificateId" class="verify-input" placeholder="Enter Certificate ID (e.g., CERT-JH-12345)">
+                    <button class="verify-btn-main" onclick="verifyCertificate()">
+                        Verify Certificate
+                    </button>
+                </div>
+                <div id="verificationResult" class="verification-result"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Jharkhand Tourism Department | Guide Verification System</p>
+            <p class="footer-hindi">झारखंड सरकार पर्यटन विभाग</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+<script src='/6BallPool/6BallPoolHack/theme/theme.js'></script>
+</body>
+</html>

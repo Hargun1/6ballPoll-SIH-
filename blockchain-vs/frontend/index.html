@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jharkhand Tourism - Blockchain Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <div class="logo-icon">J</div>
+                <span>Jharkhand Tourism</span>
+            </div>
+            <div class="nav-links">
+                <a href="#payment" class="nav-link active">Payments</a>
+                <a href="#blockchain" class="nav-link">Blockchain</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Payment Section -->
+        <section id="payment" class="page active">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">Secure Payment Gateway</h1>
+                    <p class="page-subtitle">Choose your preferred payment method. All transactions are secured with blockchain technology.</p>
+                    <div class="page-actions">
+                        <button class="btn btn-secondary btn-small" onclick="showPage('blockchain')">
+                            <i class="fas fa-shield-alt btn-icon"></i>
+                            View Blockchain
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="upi">
+                        <div class="method-header">
+                            <div class="method-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>UPI Payment</h3>
+                        </div>
+                        <p>Quick and secure UPI payments</p>
+                        <ul class="method-features">
+                            <li>No PAN required</li>
+                            <li>Instant transfer</li>
+                            <li>Secure & encrypted</li>
+                        </ul>
+                    </div>
+                    <div class="payment-method" data-method="card">
+                        <div class="method-header">
+                            <div class="method-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h3>Card Payment</h3>
+                        </div>
+                        <p>Credit/Debit card payments</p>
+                        <ul class="method-features">
+                            <li>No PAN required</li>
+                            <li>Wide acceptance</li>
+                            <li>Secure processing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="paymentForm" class="payment-form" style="display: none;">
+                    <h3 id="formTitle">Payment Details</h3>
+                    <form id="paymentFormElement">
+                        <div class="form-group">
+                            <label>Amount (₹)</label>
+                            <input type="number" id="amount" name="amount" placeholder="Enter amount" min="1" required>
+                        </div>
+                        
+                        <div id="upiFields" style="display: none;">
+                            <div class="form-group">
+                                <label>UPI ID</label>
+                                <input type="text" id="upiId" name="upiId" placeholder="Enter UPI ID (e.g., 9876543210@paytm)">
+                            </div>
+                        </div>
+
+                        <div id="cardFields" style="display: none;">
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Expiry Date</label>
+                                    <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Cardholder Name</label>
+                                <input type="text" id="cardholderName" name="cardholderName" placeholder="Enter cardholder name">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" id="description" name="description" placeholder="Payment description" value="Tourism Platform Payment">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-shield-alt"></i>
+                            Pay Securely
+                        </button>
+                    </form>
+                </div>
+
+                <div id="paymentStatus" class="payment-status" style="display: none;">
+                    <!-- Payment status will be shown here -->
+                </div>
+
+                <div class="blockchain-info">
+                    <div class="blockchain-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="blockchain-text">
+                        <h4>Blockchain Secured</h4>
+                        <p>Your transaction is secured by blockchain technology, ensuring transparency, 
+                        immutability, and trust. No PAN required for payments under ₹50,000.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blockchain Section -->
+        <section id="blockchain" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">Blockchain Security</h1>
+                    <p class="page-subtitle">
+                        Experience secure, transparent, and trustworthy transactions powered by blockchain technology.
+                        <br>
+                        <small>Live updates every 10 seconds • Last updated: <span id="lastUpdateTime"></span></small>
+                    </p>
+                    <div class="page-actions">
+                        <button class="btn btn-outline btn-small" onclick="showPage('payment')">
+                            <i class="fas fa-arrow-left btn-icon"></i>
+                            Back to Payment
+                        </button>
+                        <button id="refreshBtn" class="btn btn-primary btn-small">
+                            <i class="fas fa-sync btn-icon"></i>
+                            Refresh Data
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="stat-number" id="totalTransactions">0</div>
+                        <div class="stat-label">Total Transactions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-number" id="totalVolume">₹0</div>
+                        <div class="stat-label">Total Volume</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number" id="verifiedProviders">0</div>
+                        <div class="stat-label">Verified Providers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="stat-number" id="avgTransaction">₹0</div>
+                        <div class="stat-label">Avg Transaction</div>
+                    </div>
+                </div>
+
+                <div class="transactions-section">
+                    <h2 class="section-title">Recent Transactions</h2>
+                    <div id="transactionsList" class="transactions-list">
+                        <!-- Transactions will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Secure Transactions</h3>
+                        <p>All payments are secured using blockchain technology, ensuring transparency and immutability.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h3>Smart Contracts</h3>
+                        <p>Automated smart contracts handle payments, reducing human error and ensuring trust.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Verified Providers</h3>
+                        <p>All service providers are verified on the blockchain, ensuring authenticity and quality.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Transparency</h3>
+                        <p>All transactions are publicly verifiable on the blockchain, ensuring complete transparency.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Jharkhand Tourism</h3>
+                    <p>Discover the natural beauty, rich culture, and heritage of Jharkhand 
+                    through our blockchain-enabled secure tourism platform.</p>
+                    <div class="blockchain-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        Blockchain Secured
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#payment"><i class="fas fa-credit-card"></i> Secure Payments</a>
+                    <a href="#blockchain"><i class="fas fa-shield-alt"></i> Blockchain</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Ranchi, Jharkhand, India</p>
+                    <p><i class="fas fa-phone"></i> +91-9876543210</p>
+                    <p><i class="fas fa-envelope"></i> info@jharkhandtourism.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Payment Methods</h3>
+                    <p>Secure payments powered by blockchain technology</p>
+                    <div class="payment-badges">
+                        <span>UPI</span>
+                        <span>Cards</span>
+                        <span>Crypto</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Jharkhand Tourism Platform. All rights reserved. 
+                Powered by blockchain technology for secure transactions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+<script src='/6BallPool/6BallPoolHack/theme/theme.js'></script>
+</body>
+</html>

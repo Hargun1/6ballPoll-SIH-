@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Virtual Tour - Dynamic Destination</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #080c14;
+      color: #ffb740;
+      overflow: hidden;
+    }
+
+    /* Geometric background patterns */
+    .bg-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.1;
+    }
+
+    .bg-pattern::before {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: 5%;
+      width: 150px;
+      height: 150px;
+      border: 2px solid #ffb740;
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .bg-pattern::after {
+      content: '';
+      position: absolute;
+      top: 60%;
+      right: 10%;
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(45deg, transparent 30%, #ffb740 30%, #ffb740 70%, transparent 70%);
+      border-radius: 20px;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    /* Indian paisley pattern */
+    .paisley-pattern {
+      position: absolute;
+      top: 20%;
+      right: 15%;
+      width: 80px;
+      height: 80px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50,10 C30,10 15,25 15,45 C15,55 20,65 30,70 C25,75 20,80 20,85 C20,90 25,95 30,95 C35,95 40,90 40,85 C40,80 35,75 30,70 C40,65 45,55 45,45 C45,25 60,10 80,10 C70,20 70,30 80,40 C90,30 90,20 80,10 Z' fill='%23ffb740' opacity='0.3'/%3E%3C/svg%3E") no-repeat center;
+      background-size: contain;
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    header {
+      padding: 15px 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, #080c14 0%, rgba(8, 12, 20, 0.9) 100%);
+      box-shadow: 0 2px 15px rgba(255, 183, 64, 0.3);
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .destination-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(45deg, #ffb740, #ffc966);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .menu {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+      z-index: 10;
+      background: rgba(8, 12, 20, 0.9);
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: 2px solid #ffb740;
+      backdrop-filter: blur(10px);
+    }
+
+    button {
+      padding: 12px 20px;
+      background: linear-gradient(45deg, #ffb740, #ffc966);
+      color: #080c14;
+      border: none;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    button:hover::before {
+      left: 100%;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 183, 64, 0.4);
+    }
+
+    button.active {
+      background: linear-gradient(45deg, #ffc966, #ffb740);
+      box-shadow: 0 0 15px rgba(255, 183, 64, 0.6);
+    }
+
+    a.back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: linear-gradient(45deg, #ffb740, #ffc966);
+      color: #080c14;
+      text-decoration: none;
+      border-radius: 20px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    a.back:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 183, 64, 0.4);
+    }
+
+    a-scene {
+      width: 100%;
+      height: calc(100vh - 80px);
+    }
+
+    .info-panel {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: rgba(8, 12, 20, 0.9);
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #ffb740;
+      backdrop-filter: blur(10px);
+      z-index: 10;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .info-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #ffb740;
+    }
+
+    .info-description {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 20;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255, 183, 64, 0.3);
+      border-top: 4px solid #ffb740;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .geometric-shape {
+      position: absolute;
+      border: 2px solid #ffb740;
+      opacity: 0.2;
+      z-index: 1;
+    }
+
+    .shape-1 {
+      top: 15%;
+      right: 5%;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .shape-2 {
+      bottom: 25%;
+      left: 3%;
+      width: 40px;
+      height: 40px;
+      transform: rotate(45deg);
+      animation: pulse 4s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.2; }
+      50% { transform: scale(1.2); opacity: 0.4; }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 10px 15px;
+        font-size: 1.1rem;
+      }
+
+      .menu {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 15px;
+      }
+
+      button {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+      }
+
+      .info-panel {
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="paisley-pattern"></div>
+  
+  <div class="geometric-shape shape-1"></div>
+  <div class="geometric-shape shape-2"></div>
+
+  <div class="loading" id="loadingIndicator">
+    <div class="loading-spinner"></div>
+    <p>Loading destination...</p>
+  </div>
+
+  <header id="header" style="display: none;">
+    <div class="header-content">
+      <div class="destination-icon" id="destinationIcon">🏛️</div>
+      <div id="destinationTitle">Loading...</div>
+    </div>
+    <a href="index.html" class="back">← Back to Destinations</a>
+  </header>
+
+  <!-- Navigation buttons for VR locations -->
+  <div class="menu" id="menu" style="display: none;">
+    <!-- Buttons will be generated dynamically -->
+  </div>
+
+  <!-- VR Scene -->
+  <a-scene id="vrScene" style="display: none;">
+    <a-sky id="sky" src="" rotation="0 -90 0"></a-sky>
+    <a-entity camera look-controls position="0 1.6 0"></a-entity>
+  </a-scene>
+
+  <!-- Information Panel -->
+  <div class="info-panel" id="infoPanel" style="display: none;">
+    <div class="info-title" id="locationTitle">Loading...</div>
+    <div class="info-description" id="locationDescription">Please wait while we load the destination information...</div>
+  </div>
+
+  <!-- Include the destinations data and API -->
+  <script src="destinations-data.js"></script>
+  
+  <script>
+    // Initialize API
+    const tourismAPI = new TourismAPI();
+    let currentDestination = null;
+    let currentVRLocations = [];
+
+    // Get destination ID from URL
+    function getDestinationId() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('id');
+    }
+
+    // Load destination on page load
+    document.addEventListener('DOMContentLoaded', async function() {
+      const destinationId = getDestinationId();
+      
+      if (!destinationId) {
+        showError('No destination ID provided');
+        return;
+      }
+
+      try {
+        // Try to get from hardcoded destinations first
+        const hardcodedDestinations = tourismAPI.localData.destinations;
+        currentDestination = hardcodedDestinations.find(dest => dest.id === destinationId);
+        
+        // If not found in hardcoded, try to get from API
+        if (!currentDestination) {
+          currentDestination = await tourismAPI.getDestination(destinationId);
+        }
+
+        if (!currentDestination) {
+          showError('Destination not found');
+          return;
+        }
+
+        // Set up VR locations
+        currentVRLocations = currentDestination.vrLocations || [];
+        
+        if (currentVRLocations.length === 0) {
+          showError('No VR locations available for this destination');
+          return;
+        }
+
+        // Initialize the VR experience
+        initializeVR();
+        
+      } catch (error) {
+        console.error('Error loading destination:', error);
+        showError('Failed to load destination');
+      }
+    });
+
+    // Initialize VR experience
+    function initializeVR() {
+      // Hide loading
+      document.getElementById('loadingIndicator').style.display = 'none';
+      
+      // Show header
+      document.getElementById('header').style.display = 'flex';
+      document.getElementById('destinationTitle').textContent = currentDestination.name;
+      
+      // Set appropriate icon based on category
+      const icon = getCategoryIcon(currentDestination.category);
+      document.getElementById('destinationIcon').textContent = icon;
+      
+      // Show VR scene
+      document.getElementById('vrScene').style.display = 'block';
+      
+      // Show info panel
+      document.getElementById('infoPanel').style.display = 'block';
+      
+      // Generate menu buttons
+      generateMenuButtons();
+      
+      // Load first VR location
+      loadVRLocation(0);
+    }
+
+    // Get category icon
+    function getCategoryIcon(category) {
+      const iconMap = {
+        'temple': '🕉️',
+        'waterfall': '💧',
+        'wildlife': '🌿',
+        'hill-station': '🏔️',
+        'valley': '🏞️',
+        'museum': '🏛️',
+        'historical': '🏛️',
+        'attraction': '🎯'
+      };
+      return iconMap[category] || '🎯';
+    }
+
+    // Generate menu buttons
+    function generateMenuButtons() {
+      const menu = document.getElementById('menu');
+      menu.innerHTML = '';
+      
+      currentVRLocations.forEach((location, index) => {
+        const button = document.createElement('button');
+        button.textContent = location.name;
+        button.onclick = () => loadVRLocation(index);
+        if (index === 0) button.classList.add('active');
+        menu.appendChild(button);
+      });
+      
+      menu.style.display = 'flex';
+    }
+
+    // Load VR location
+    function loadVRLocation(index) {
+      if (index < 0 || index >= currentVRLocations.length) return;
+      
+      const location = currentVRLocations[index];
+      
+      // Update VR scene
+      const sky = document.getElementById('sky');
+      sky.setAttribute('src', location.image);
+      
+      // Update active button
+      document.querySelectorAll('.menu button').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.menu button')[index].classList.add('active');
+      
+      // Update information panel
+      document.getElementById('locationTitle').textContent = location.name;
+      document.getElementById('locationDescription').textContent = location.description;
+      
+      // Add smooth transition
+      sky.style.opacity = '0';
+      sky.style.transition = 'opacity 0.5s ease';
+      setTimeout(() => {
+        sky.style.opacity = '1';
+      }, 100);
+    }
+
+    // Show error message
+    function showError(message) {
+      document.getElementById('loadingIndicator').innerHTML = `
+        <div style="color: #ff6b6b;">
+          <h3>⚠️ Error</h3>
+          <p>${message}</p>
+          <button onclick="location.href='index.html'" style="margin-top: 15px; padding: 10px 20px; background: linear-gradient(45deg, #ffb740, #ffc966); color: #080c14; border: none; border-radius: 20px; font-weight: bold; cursor: pointer;">
+            Back to Destinations
+          </button>
+        </div>
+      `;
+    }
+  </script>
+
+<script src='/6BallPool/6BallPoolHack/theme/theme.js'></script>
+</body>
+</html>

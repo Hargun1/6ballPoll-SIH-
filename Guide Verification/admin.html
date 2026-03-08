@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Jharkhand Tourism Guide Verification</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="geometric-bg">
+        <div class="circle-shape circle-1"></div>
+        <div class="circle-shape circle-2"></div>
+        <div class="rectangle-shape rect-1"></div>
+        <div class="rectangle-shape rect-2"></div>
+        <div class="paisley-pattern"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="nav-brand">
+            <div class="mandala-logo">
+                <div class="mandala-center">⚡</div>
+                <div class="mandala-rings"></div>
+            </div>
+            <div class="brand-text">
+                <h1>Admin Panel</h1>
+                <p>Jharkhand Tourism Guide Management</p>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">Back to Main Site</a>
+            <a href="#" class="nav-item" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="login-section">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>Admin Login</h2>
+                <p class="login-subtitle">झारखंड पर्यटन विभाग</p>
+                <p>Jharkhand Tourism Department</p>
+            </div>
+            <form id="adminLoginForm" class="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="adminUsername" required placeholder="Enter admin username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPassword" required placeholder="Enter admin password">
+                </div>
+                <button type="submit" class="login-btn">
+                    Login to Admin Panel
+                </button>
+                <div class="login-hint">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>Username: <code>admin</code> | Password: <code>jharkhand2025</code></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <div class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+            <p class="dashboard-subtitle">झारखंड पर्यटन गाइड प्रबंधन</p>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="stat-card pending">
+                <div class="stat-info">
+                    <div class="stat-number" id="pendingCount">0</div>
+                    <div class="stat-label">Pending Applications</div>
+                </div>
+            </div>
+            <div class="stat-card verified">
+                <div class="stat-info">
+                    <div class="stat-number" id="verifiedCount">0</div>
+                    <div class="stat-label">Verified Guides</div>
+                </div>
+            </div>
+            <div class="stat-card total">
+                <div class="stat-info">
+                    <div class="stat-number" id="totalCount">0</div>
+                    <div class="stat-label">Total Applications</div>
+                </div>
+            </div>
+            <div class="stat-card certificates">
+                <div class="stat-info">
+                    <div class="stat-number" id="certificateCount">0</div>
+                    <div class="stat-label">Certificates Issued</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-sections">
+            <!-- Pending Applications Section -->
+            <section class="admin-section pending-section">
+                <div class="section-header">
+                    <h2>Pending Applications</h2>
+                    <p>Review and approve new guide registrations</p>
+                    <button class="refresh-btn" onclick="refreshData()">Refresh</button>
+                </div>
+                <div id="pendingGuides" class="guides-container">
+                    <!-- Pending guides populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Verified Guides Section -->
+            <section class="admin-section verified-section">
+                <div class="section-header">
+                    <h2>Verified Guides Management</h2>
+                    <p>Manage verified guides and certificates</p>
+                    
+                    <div class="filter-controls">
+                        <select id="statusFilter">
+                            <option value="verified">Verified Only</option>
+                            <option value="all">All Guides</option>
+                            <option value="rejected">Rejected Only</option>
+                        </select>
+                        <select id="locationFilter">
+                            <option value="all">All Locations</option>
+                            <option value="Netarhat">Netarhat</option>
+                            <option value="Deoghar">Deoghar</option>
+                            <option value="Ranchi">Ranchi</option>
+                            <option value="Hazaribag">Hazaribag</option>
+                            <option value="Dhanbad">Dhanbad</option>
+                            <option value="Patratu">Patratu</option>
+                        </select>
+                        <button onclick="filterGuides()" class="filter-btn">Apply Filters</button>
+                    </div>
+                </div>
+                
+                <div id="verifiedGuides" class="guides-container">
+                    <!-- Verified guides populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+
+<script src='/6BallPool/6BallPoolHack/theme/theme.js'></script>
+</body>
+</html>

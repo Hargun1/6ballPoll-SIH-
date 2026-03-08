@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jharkhand Tourism - Explore the Land of Forests</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../theme/theme.css">
+  <script src="../theme/theme.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: var(--color-text);
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .hero-section {
+      text-align: center;
+      padding: 80px 0 40px;
+      position: relative;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-700) 100%);
+      color: white;
+      margin: 0 -20px 40px -20px;
+      border-radius: 0 0 20px 20px;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .subtitle {
+      font-size: 1.4rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+
+    .search-container {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      padding: 12px 20px;
+      border: 2px solid #FFD60A;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #1B4332;
+      font-size: 1rem;
+      min-width: 250px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: rgba(27, 67, 50, 0.7);
+    }
+
+    .search-input:focus {
+      box-shadow: 0 0 15px rgba(255, 214, 10, 0.3);
+    }
+
+    .search-button, .filter-select {
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #D2001C, #FF1D3C);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .search-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(210, 0, 28, 0.4);
+    }
+
+    .filter-select {
+      background: linear-gradient(135deg, #D2001C, #FF1D3C);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 12px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      min-width: 150px;
+    }
+
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin: 50px 0;
+    }
+
+    .destination-card {
+      background: linear-gradient(135deg, rgba(255, 214, 10, 0.1) 0%, rgba(255, 214, 10, 0.05) 100%);
+      border: 2px solid #FFD60A;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .destination-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 214, 10, 0.1) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .destination-card:hover::before {
+      opacity: 1;
+    }
+
+    .destination-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(255, 214, 10, 0.3);
+    }
+
+    .destination-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .destination-title {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: #1B4332;
+    }
+
+    .destination-description {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      opacity: 0.9;
+      line-height: 1.5;
+      color: #1B4332;
+    }
+
+    .vr-button {
+      display: inline-block;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #D2001C, #FF1D3C);
+      color: white;
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-decoration: none;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vr-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .vr-button:hover::before {
+      left: 100%;
+    }
+
+    .vr-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(210, 0, 28, 0.4);
+    }
+
+    .destination-meta {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .destination-location, .destination-category {
+      background: rgba(27, 67, 50, 0.1);
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      color: #1B4332;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(27, 67, 50, 0.3);
+      border-top: 4px solid #1B4332;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .no-results, .error-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px;
+      background: rgba(255, 214, 10, 0.1);
+      border-radius: 15px;
+      border: 2px solid #FFD60A;
+      color: #1B4332;
+    }
+
+    .retry-button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #D2001C, #FF1D3C);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .retry-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(210, 0, 28, 0.4);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      margin-top: 50px;
+      border-top: 2px solid #FFD60A;
+      background: linear-gradient(135deg, #1B4332 0%, #2D5A3D 100%);
+      color: white;
+      margin: 50px -20px -20px -20px;
+      border-radius: 20px 20px 0 0;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      .destinations-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .destination-card {
+        padding: 20px;
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .search-input {
+        min-width: 200px;
+      }
+    }
+  </style>
+</head>
+<body class="themed">
+  <div class="container">
+    <section class="hero-section">
+      <h1>🌲 Explore Jharkhand in Virtual Reality</h1>
+      <p class="subtitle">Experience the beauty of forests, waterfalls, and wildlife from anywhere in the world</p>
+    </section>
+
+    <!-- Search and Filter Controls -->
+    <div class="controls">
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search destinations..." class="search-input">
+        <button onclick="searchDestinations()" class="search-button">Search</button>
+      </div>
+      <div class="filter-container">
+        <select id="categoryFilter" onchange="filterByCategory()" class="filter-select">
+          <option value="">All Categories</option>
+          <option value="temple">Temples</option>
+          <option value="waterfall">Waterfalls</option>
+          <option value="wildlife">Wildlife</option>
+          <option value="hill-station">Hill Stations</option>
+          <option value="valley">Valleys</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="destinations-grid" id="destinationsGrid">
+      <!-- Destinations will be loaded dynamically -->
+    </div>
+
+    <div class="loading" id="loadingIndicator" style="display: none;">
+      <div class="loading-spinner"></div>
+      <p>Loading destinations...</p>
+    </div>
+
+    <footer class="footer">
+      <p>Experience Jharkhand's Rich Heritage and Natural Beauty</p>
+      <p>Powered by Virtual Reality Technology</p>
+    </footer>
+  </div>
+
+  <!-- Include the hardcoded destinations data -->
+  <script src="destinations-hardcoded.js"></script>
+  
+  <script>
+    let currentDestinations = [];
+
+    // Load destinations on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      currentDestinations = getAllDestinations();
+      renderDestinations(currentDestinations);
+    });
+
+    // Render destinations in the grid
+    function renderDestinations(destinations) {
+      const grid = document.getElementById('destinationsGrid');
+      grid.innerHTML = '';
+
+      if (destinations.length === 0) {
+        grid.innerHTML = '<div class="no-results"><h3>No destinations found</h3><p>Try adjusting your search or filter criteria.</p></div>';
+        return;
+      }
+
+      destinations.forEach(destination => {
+        const card = createDestinationCard(destination);
+        grid.appendChild(card);
+      });
+    }
+
+    // Create a destination card element
+    function createDestinationCard(destination) {
+      const card = document.createElement('div');
+      card.className = 'destination-card';
+      
+      card.onclick = () => location.href = destination.vrPage;
+
+      card.innerHTML = `
+        <img src="${destination.image}" alt="${destination.name}" class="destination-image" onerror="this.src='https://via.placeholder.com/400x200/1B4332/FFD60A?text=${encodeURIComponent(destination.name)}'">
+        <h3 class="destination-title">${destination.name}</h3>
+        <p class="destination-description">${destination.description}</p>
+        <div class="destination-meta">
+          <span class="destination-location">📍 ${destination.location}</span>
+          <span class="destination-category">🏷️ ${destination.category.replace('-', ' ').toUpperCase()}</span>
+        </div>
+        <a href="${destination.vrPage}" class="vr-button">Enter Virtual Tour</a>
+      `;
+
+      return card;
+    }
+
+    // Search destinations
+    function searchDestinations() {
+      const query = document.getElementById('searchInput').value.trim();
+      if (!query) {
+        currentDestinations = getAllDestinations();
+        renderDestinations(currentDestinations);
+        return;
+      }
+
+      const results = searchDestinations(query);
+      renderDestinations(results);
+    }
+
+    // Filter by category
+    function filterByCategory() {
+      const category = document.getElementById('categoryFilter').value;
+      
+      if (!category) {
+        currentDestinations = getAllDestinations();
+        renderDestinations(currentDestinations);
+        return;
+      }
+
+      const results = filterByCategory(category);
+      renderDestinations(results);
+    }
+
+    // Add real-time search
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const query = this.value.trim();
+      if (query.length >= 2) {
+        searchDestinations();
+      } else if (query.length === 0) {
+        // Reset to show all destinations
+        currentDestinations = getAllDestinations();
+        renderDestinations(currentDestinations);
+      }
+    });
+  </script>
+
+<script src='/6BallPool/6BallPoolHack/theme/theme.js'></script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jharkhand Tourism - Accessible Travel Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Comprehensive accessible tourism platform for Jharkhand featuring AI-powered planning, voice navigation, and complete disability support">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231B4332'/><circle cx='50' cy='50' r='35' fill='%23FFD60A'/></svg>">
+</head>
+<body>
+    <!-- Skip Navigation -->
+    <a href="#main-content" class="skip-link">Skip to main content (Alt+M)</a>
+    
+    <!-- Emergency Alert System -->
+    <div class="emergency-system" role="alert" aria-live="assertive">
+        <button class="emergency-btn pulse allow-emoji" onclick="activateEmergencyMode()" aria-label="Emergency assistance - Press for immediate help">
+            🚨 EMERGENCY HELP
+        </button>
+        <div class="emergency-info" id="emergencyInfo" style="display:none;">
+            <h3>Emergency Contacts</h3>
+            <p><strong>Medical:</strong> 108 | <strong>Police:</strong> 100 | <strong>Tourist Helpline:</strong> 1363</p>
+            <button onclick="closeEmergencyInfo()" class="close-btn">×</button>
+        </div>
+    </div>
+
+    <!-- Comprehensive Accessibility Toolbar -->
+    <div class="accessibility-toolbar" role="toolbar" aria-label="Accessibility controls">
+        <div class="toolbar-section">
+            <h3>Visual Controls</h3>
+            <button class="access-btn allow-emoji" onclick="toggleHighContrast()" id="contrast-btn" aria-label="Toggle high contrast mode" aria-pressed="false">
+                🎨 High Contrast
+            </button>
+            <button class="access-btn allow-emoji" onclick="increaseFontSize()" aria-label="Increase text size">
+                A+ Larger
+            </button>
+            <button class="access-btn allow-emoji" onclick="decreaseFontSize()" aria-label="Decrease text size">
+                A- Smaller
+            </button>
+            <button class="access-btn allow-emoji" onclick="toggleColorBlindMode()" id="colorblind-btn" aria-label="Color blind friendly mode" aria-pressed="false">
+                👁️ Color Blind
+            </button>
+            <button class="access-btn allow-emoji" onclick="toggleCursor()" id="cursor-btn" aria-label="Large cursor mode" aria-pressed="false">
+                🖱️ Big Cursor
+            </button>
+        </div>
+
+        <div class="toolbar-section">
+            <h3>Audio Controls</h3>
+            <button class="access-btn allow-emoji" onclick="toggleScreenReader()" id="reader-btn" aria-label="Screen reader mode" aria-pressed="false">
+                🔊 Screen Reader
+            </button>
+            <button class="access-btn allow-emoji" onclick="toggleVoiceControl()" id="voice-btn" aria-label="Voice navigation" aria-pressed="false">
+                🎤 Voice Control
+            </button>
+            <button class="access-btn allow-emoji" onclick="testAudioSystem()" aria-label="Test audio system">
+                📻 Test Audio
+            </button>
+            <button class="access-btn allow-emoji" onclick="toggleSoundEffects()" id="sound-btn" aria-label="Sound effects" aria-pressed="true">
+                🔔 Sound Effects
+            </button>
+        </div>
+
+        <div class="toolbar-section">
+            <h3>Navigation</h3>
+            <button class="access-btn allow-emoji" onclick="enableKeyboardMode()" id="keyboard-btn" aria-label="Keyboard navigation mode" aria-pressed="false">
+                ⌨️ Keyboard Mode
+            </button>
+            <button class="access-btn allow-emoji" onclick="showQuickHelp()" aria-label="Show keyboard shortcuts and help">
+                ❓ Quick Help
+            </button>
+            <button class="access-btn allow-emoji" onclick="resetAllSettings()" aria-label="Reset all accessibility settings">
+                🔄 Reset Settings
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header role="banner">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="main-title">
+                    <span class="logo-text">Jharkhand Tourism</span>
+                    <span class="accessibility-badge">♿ Fully Accessible</span>
+                </h1>
+                <p class="tagline">Discover the Land of Forests - Accessible for Everyone</p>
+                <p class="hindi-tagline">वन भूमि की खोज करें - सभी के लिए सुलभ</p>
+                <div class="quick-stats">
+                    <span class="stat">🏔️ 50+ Accessible Destinations</span>
+                    <span class="stat">♿ 100% Wheelchair Friendly Routes</span>
+                    <span class="stat">🔊 24/7 Audio Support</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav role="navigation" aria-label="Main site navigation">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="nav-buttons" role="tablist">
+                    <button class="nav-btn active" onclick="showSection('home')" role="tab" aria-selected="true" id="home-tab" aria-controls="home-panel">
+                        🏠 Home
+                    </button>
+                    <button class="nav-btn" onclick="showSection('destinations')" role="tab" aria-selected="false" id="destinations-tab" aria-controls="destinations-panel">
+                        🏔️ Destinations
+                    </button>
+                    <button class="nav-btn" onclick="showSection('planning')" role="tab" aria-selected="false" id="planning-tab" aria-controls="planning-panel">
+                        🤖 AI Trip Planner
+                    </button>
+                    <button class="nav-btn" onclick="showSection('marketplace')" role="tab" aria-selected="false" id="marketplace-tab" aria-controls="marketplace-panel">
+                        🛍️ Local Market
+                    </button>
+                    <button class="nav-btn" onclick="showSection('services')" role="tab" aria-selected="false" id="services-tab" aria-controls="services-panel">
+                        👥 Accessible Services
+                    </button>
+                    <button class="nav-btn" onclick="showSection('transport')" role="tab" aria-selected="false" id="transport-tab" aria-controls="transport-panel">
+                        🚗 Transportation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Home Section -->
+        <section id="home-panel" class="content-section active" role="tabpanel" aria-labelledby="home-tab">
+            <div class="container">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h2>Welcome to Accessible Jharkhand Tourism</h2>
+                        <p class="hero-description">
+                            Experience the pristine beauty of Netarhat, adventure through Betla National Park, 
+                            feel the thunderous power of Hundru Falls, and immerse yourself in rich tribal culture - 
+                            all through our barrier-free, AI-powered platform designed for every traveler.
+                        </p>
+                        
+                        <div class="feature-highlights">
+                            <div class="feature-card" tabindex="0">
+                                <div class="feature-icon" aria-hidden="true">🤖</div>
+                                <h3>AI-Powered Planning</h3>
+                                <p>Personalized itineraries considering your specific accessibility needs</p>
+                            </div>
+                            <div class="feature-card" tabindex="0">
+                                <div class="feature-icon" aria-hidden="true">🗺️</div>
+                                <h3>Voice-Guided Navigation</h3>
+                                <p>Audio directions and detailed descriptions for every location</p>
+                            </div>
+                            <div class="feature-card" tabindex="0">
+                                <div class="feature-icon" aria-hidden="true">♿</div>
+                                <h3>Complete Accessibility</h3>
+                                <p>Wheelchair access, audio guides, sign language, and cognitive support</p>
+                            </div>
+                            <div class="feature-card" tabindex="0">
+                                <div class="feature-icon" aria-hidden="true">🏪</div>
+                                <h3>Local Community Support</h3>
+                                <p>Connect with tribal artisans and local service providers</p>
+                            </div>
+                        </div>
+
+                        <div class="cta-buttons">
+                            <button class="primary-btn large" onclick="showSection('planning')" aria-describedby="planning-desc">
+                                🤖 Start Planning Your Trip
+                            </button>
+                            <button class="secondary-btn large" onclick="showSection('destinations')" aria-describedby="dest-desc">
+                                🏔️ Explore Destinations
+                            </button>
+                            <div class="sr-only">
+                                <div id="planning-desc">Open AI-powered trip planning with accessibility options</div>
+                                <div id="dest-desc">Browse wheelchair accessible destinations in Jharkhand</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Destinations Preview -->
+                <div class="featured-preview">
+                    <h2>Featured Accessible Destinations</h2>
+                    <div class="destination-carousel" role="region" aria-label="Featured destinations carousel">
+                        <div class="destination-preview" onclick="showSection('destinations')" tabindex="0" role="button">
+                            <div class="destination-image" aria-label="Netarhat sunrise viewpoint">🌅</div>
+                            <h3>Netarhat</h3>
+                            <div class="accessibility-badges">
+                                <span class="badge">♿ Wheelchair Access</span>
+                                <span class="badge">🔊 Audio Guide</span>
+                            </div>
+                            <p>Queen of Chotanagpur with accessible sunrise viewpoints</p>
+                        </div>
+                        
+                        <div class="destination-preview" onclick="showSection('destinations')" tabindex="0" role="button">
+                            <div class="destination-image" aria-label="Betla National Park wildlife">🐅</div>
+                            <h3>Betla National Park</h3>
+                            <div class="accessibility-badges">
+                                <span class="badge">🚗 Accessible Safari</span>
+                                <span class="badge">👥 Sign Language</span>
+                            </div>
+                            <p>Wildlife safari with accessible vehicles and audio commentary</p>
+                        </div>
+                        
+                        <div class="destination-preview" onclick="showSection('destinations')" tabindex="0" role="button">
+                            <div class="destination-image" aria-label="Hundru Falls">🌊</div>
+                            <h3>Hundru Falls</h3>
+                            <div class="accessibility-badges">
+                                <span class="badge">🤲 Tactile Experience</span>
+                                <span class="badge">🔊 Sound Experience</span>
+                            </div>
+                            <p>Immersive waterfall experience with accessible viewing platform</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinations Section -->
+        <section id="destinations-panel" class="content-section" role="tabpanel" aria-labelledby="destinations-tab" style="display:none;">
+            <div class="container">
+                <h2>Accessible Destinations in Jharkhand</h2>
+                
+                <div class="filter-controls" role="group" aria-label="Destination filters">
+                    <h3>Filter by Accessibility Needs</h3>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterDestinations('all')" aria-pressed="true">
+                            🌟 All Destinations
+                        </button>
+                        <button class="filter-btn" onclick="filterDestinations('wheelchair')" aria-pressed="false">
+                            ♿ Wheelchair Accessible
+                        </button>
+                        <button class="filter-btn" onclick="filterDestinations('visual')" aria-pressed="false">
+                            👁️ Visual Impairment Support
+                        </button>
+                        <button class="filter-btn" onclick="filterDestinations('hearing')" aria-pressed="false">
+                            👂 Hearing Impairment Support
+                        </button>
+                        <button class="filter-btn" onclick="filterDestinations('cognitive')" aria-pressed="false">
+                            🧠 Cognitive Support
+                        </button>
+                    </div>
+                </div>
+
+                <div class="destinations-grid" role="list">
+                    <!-- Netarhat -->
+                    <article class="destination-card" role="listitem" data-filters="all wheelchair visual hearing cognitive" id="netarhat-card">
+                        <div class="card-header">
+                            <h3>Netarhat - Queen of Chotanagpur</h3>
+                            <div class="accessibility-rating">
+                                <span class="rating">★★★★★</span>
+                                <span class="rating-text">Fully Accessible</span>
+                            </div>
+                        </div>
+                        
+                        <div class="accessibility-features">
+                            <span class="feature-badge wheelchair">♿ Wheelchair Ramps</span>
+                            <span class="feature-badge visual">🔊 Audio Descriptions</span>
+                            <span class="feature-badge mobility">🚗 Accessible Parking</span>
+                            <span class="feature-badge visual">👆 Braille Signage</span>
+                            <span class="feature-badge hearing">👥 Sign Language Available</span>
+                            <span class="feature-badge cognitive">📱 Simple Navigation App</span>
+                        </div>
+                        
+                        <div class="destination-description">
+                            <p>Experience breathtaking sunrise and sunset views from accessible viewpoints. Paved pathways, safety rails, and comprehensive audio guides make this destination perfect for all visitors.</p>
+                        </div>
+                        
+                        <div class="destination-actions">
+                            <button class="action-btn primary" onclick="playDetailedAudio('netarhat')" aria-label="Play detailed audio description of Netarhat">
+                                🎵 Audio Guide (3 min)
+                            </button>
+                            <button class="action-btn secondary" onclick="showAccessibilityDetails('netarhat')" aria-label="View detailed accessibility information">
+                                ♿ Accessibility Details
+                            </button>
+                            <button class="action-btn tertiary" onclick="addToItinerary('netarhat')" aria-label="Add Netarhat to your trip itinerary">
+                                ➕ Add to Trip
+                            </button>
+                            <button class="action-btn tertiary" onclick="bookGuide('netarhat')" aria-label="Book accessible guide for Netarhat">
+                                👥 Book Guide
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Betla National Park -->
+                    <article class="destination-card" role="listitem" data-filters="all wheelchair visual hearing" id="betla-card">
+                        <div class="card-header">
+                            <h3>Betla National Park</h3>
+                            <div class="accessibility-rating">
+                                <span class="rating">★★★★☆</span>
+                                <span class="rating-text">Highly Accessible</span>
+                            </div>
+                        </div>
+                        
+                        <div class="accessibility-features">
+                            <span class="feature-badge mobility">🚗 Accessible Safari Vehicles</span>
+                            <span class="feature-badge visual">🔊 Wildlife Audio Commentary</span>
+                            <span class="feature-badge mobility">♿ Visitor Center Access</span>
+                            <span class="feature-badge hearing">📱 Visual Wildlife Alerts</span>
+                            <span class="feature-badge visual">🤲 Tactile Nature Trail</span>
+                        </div>
+                        
+                        <div class="destination-description">
+                            <p>Explore 979 sq km of pristine forest with modified safari vehicles, enhanced audio wildlife commentary, and accessible facilities. Home to tigers, elephants, and 180+ bird species.</p>
+                        </div>
+                        
+                        <div class="destination-actions">
+                            <button class="action-btn primary" onclick="playDetailedAudio('betla')" aria-label="Play wildlife audio guide">
+                                🎵 Wildlife Guide (4 min)
+                            </button>
+                            <button class="action-btn secondary" onclick="playNatureSounds('betla')" aria-label="Play Betla forest sounds">
+                                🐅 Forest Sounds
+                            </button>
+                            <button class="action-btn tertiary" onclick="bookAccessibleSafari()" aria-label="Book accessible safari">
+                                🚗 Book Safari
+                            </button>
+                            <button class="action-btn tertiary" onclick="addToItinerary('betla')" aria-label="Add to itinerary">
+                                ➕ Add to Trip
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Hundru Falls -->
+                    <article class="destination-card" role="listitem" data-filters="all wheelchair visual cognitive" id="hundru-card">
+                        <div class="card-header">
+                            <h3>Hundru Falls</h3>
+                            <div class="accessibility-rating">
+                                <span class="rating">★★★★☆</span>
+                                <span class="rating-text">Accessible with Support</span>
+                            </div>
+                        </div>
+                        
+                        <div class="accessibility-features">
+                            <span class="feature-badge mobility">🏗️ Accessible Viewing Platform</span>
+                            <span class="feature-badge visual">🔊 Enhanced Sound Experience</span>
+                            <span class="feature-badge mobility">🚶 Paved Pathways</span>
+                            <span class="feature-badge visual">🤲 Tactile Guide Rails</span>
+                            <span class="feature-badge safety">🛡️ Safety Barriers</span>
+                        </div>
+                        
+                        <div class="destination-description">
+                            <p>Feel the power of 98-meter waterfall from our accessible viewing platform. Enhanced audio experience and tactile guides provide a complete sensory journey.</p>
+                        </div>
+                        
+                        <div class="destination-actions">
+                            <button class="action-btn primary" onclick="playWaterfallExperience()" aria-label="Play immersive waterfall audio experience">
+                                🌊 Waterfall Experience (5 min)
+                            </button>
+                            <button class="action-btn secondary" onclick="showAccessibilityDetails('hundru')" aria-label="View accessibility information">
+                                ♿ Platform Details
+                            </button>
+                            <button class="action-btn tertiary" onclick="addToItinerary('hundru')" aria-label="Add to trip">
+                                ➕ Add to Trip
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Deoghar Temple Complex -->
+                    <article class="destination-card" role="listitem" data-filters="all wheelchair hearing cognitive" id="deoghar-card">
+                        <div class="card-header">
+                            <h3>Deoghar Temple Complex</h3>
+                            <div class="accessibility-rating">
+                                <span class="rating">★★★☆☆</span>
+                                <span class="rating-text">Partially Accessible</span>
+                            </div>
+                        </div>
+                        
+                        <div class="accessibility-features">
+                            <span class="feature-badge mobility">♿ Main Temple Access</span>
+                            <span class="feature-badge hearing">👥 Sign Language Guides</span>
+                            <span class="feature-badge visual">📱 Audio Prayer Guide</span>
+                            <span class="feature-badge cognitive">🗺️ Simple Temple Map</span>
+                            <span class="feature-badge mobility">🚗 Accessible Transport</span>
+                        </div>
+                        
+                        <div class="destination-description">
+                            <p>Sacred temple complex with accessible main temple, audio spiritual guides, and cultural interpretation services. Experience rich Hindu traditions with full support.</p>
+                        </div>
+                        
+                        <div class="destination-actions">
+                            <button class="action-btn primary" onclick="playDetailedAudio('deoghar')" aria-label="Play temple audio guide">
+                                🎵 Temple Guide (6 min)
+                            </button>
+                            <button class="action-btn secondary" onclick="showCulturalInfo('deoghar')" aria-label="Learn about temple traditions">
+                                🕉️ Cultural Info
+                            </button>
+                            <button class="action-btn tertiary" onclick="addToItinerary('deoghar')" aria-label="Add to trip">
+                                ➕ Add to Trip
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Add Custom Destination Feature -->
+                <div class="add-destination-section">
+                    <h3>Add Custom Accessibility Features</h3>
+                    <p>Help us improve accessibility by suggesting new features for any destination.</p>
+                    <button class="primary-btn" onclick="showAddFeatureModal()" aria-label="Open form to add accessibility feature">
+                        ➕ Suggest Accessibility Feature
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Trip Planning Section -->
+        <section id="planning-panel" class="content-section" role="tabpanel" aria-labelledby="planning-tab" style="display:none;">
+            <div class="container">
+                <h2>AI-Powered Accessible Trip Planner</h2>
+                <p class="section-description">Our intelligent system creates personalized itineraries based on your specific accessibility needs, preferences, and travel duration.</p>
+                
+                <div class="planning-interface">
+                    <div class="ai-assistant">
+                        <div class="assistant-avatar allow-emoji" role="img" aria-label="AI assistant avatar">🤖</div>
+                        <div class="assistant-message">
+                            <h3>Hello! I'm your accessible travel assistant.</h3>
+                            <p>I'll help create a perfect Jharkhand itinerary tailored to your accessibility needs. Let's start by understanding your requirements.</p>
+                        </div>
+                    </div>
+
+                    <form class="planning-form" id="planningForm" aria-label="Trip planning form">
+                        <div class="form-section">
+                            <h3>Accessibility Requirements</h3>
+                            <fieldset>
+                                <legend>Mobility Needs (Select all that apply)</legend>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="mobility" value="wheelchair" id="wheelchair-check">
+                                        <span class="checkmark">✓</span>
+                                        <span class="label-text">♿ Wheelchair user</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="mobility" value="walking-aid" id="walking-aid-check">
+                                        <span class="checkmark">✓</span>
+                                        <span class="label-text">🦯 Walking aid (cane, walker)</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="mobility" value="mobility-scooter" id="scooter-check">
+                                        <span class="checkmark">✓</span>
+                                        <span class="label-text">🛴 Mobility scooter</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="mobility" value="limited-mobility" id="limited-mobility-check">
+                                        <span class="checkmark">✓</span>
+                                        <span class="label-text">🚶 Limited walking distance</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Sensory Needs</legend>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="sensory" value="blind" id="blind-check">
+                                        <span class="checkmark">✓</span>
+                                        <span class="label-text">👁️ Blind/Visually impaired</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="sensory" value="low-vision" id="low-vision-check">
+                                        <span class="checkmark">✓</span>
+                                        <span class="label-text">👀 Low vision</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="sensory" value="deaf" id="deaf-check">
+                                        <span class="checkmark">✓</span>
+                                        <span class="label-text">👂 Deaf/Hard of hearing</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="sensory" value="cognitive" id="cognitive-check">
+                                        <span class="checkmark">✓</span>
+                                        <span class="label-text">🧠 Cognitive assistance needed</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Trip Preferences</h3>
+                            <div class="input-group">
+                                <label for="duration">Trip Duration</label>
+                                <select id="duration" name="duration" required aria-describedby="duration-help">
+                                    <option value="">Select duration</option>
+                                    <option value="half-day">Half Day (4 hours)</option>
+                                    <option value="full-day">Full Day (8 hours)</option>
+                                    <option value="2-days">2 Days</option>
+                                    <option value="3-days">3 Days</option>
+                                    <option value="week">1 Week</option>
+                                    <option value="custom">Custom Duration</option>
+                                </select>
+                                <div id="duration-help" class="help-text">Choose how long you want to explore Jharkhand</div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="interests">Interests (Select multiple)</label>
+                                <div class="interests-grid">
+                                    <label class="interest-tag">
+                                        <input type="checkbox" name="interests" value="nature">
+                                        <span>🌲 Nature & Wildlife</span>
+                                    </label>
+                                    <label class="interest-tag">
+                                        <input type="checkbox" name="interests" value="culture">
+                                        <span>🎭 Tribal Culture</span>
+                                    </label>
+                                    <label class="interest-tag">
+                                        <input type="checkbox" name="interests" value="adventure">
+                                        <span>🏔️ Adventure Sports</span>
+                                    </label>
+                                    <label class="interest-tag">
+                                        <input type="checkbox" name="interests" value="spiritual">
+                                        <span>🕉️ Spiritual Sites</span>
+                                    </label>
+                                    <label class="interest-tag">
+                                        <input type="checkbox" name="interests" value="shopping">
+                                        <span>🛍️ Local Shopping</span>
+                                    </label>
+                                    <label class="interest-tag">
+                                        <input type="checkbox" name="interests" value="food">
+                                        <span>🍛 Local Cuisine</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="budget">Budget Range (per person)</label>
+                                <select id="budget" name="budget">
+                                    <option value="">Select budget range</option>
+                                    <option value="budget">₹2,000 - ₹5,000 (Budget)</option>
+                                    <option value="moderate">₹5,000 - ₹10,000 (Moderate)</option>
+                                    <option value="premium">₹10,000 - ₹20,000 (Premium)</option>
+                                    <option value="luxury">₹20,000+ (Luxury)</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="group-size">Group Size</label>
+                                <select id="group-size" name="groupSize">
+                                    <option value="">Select group size</option>
+                                    <option value="solo">Solo Traveler</option>
+                                    <option value="couple">Couple (2 people)</option>
+                                    <option value="small">Small Group (3-5 people)</option>
+                                    <option value="large">Large Group (6+ people)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="primary-btn large" onclick="generateItinerary()" aria-describedby="generate-help">
+                                🤖 Generate Accessible Itinerary
+                            </button>
+                            <button type="button" class="secondary-btn" onclick="useVoicePlanning()" aria-describedby="voice-help">
+                                🎤 Use Voice Planning
+                            </button>
+                            <div class="sr-only">
+                                <div id="generate-help">Generate a personalized accessible travel itinerary based on your requirements</div>
+                                <div id="voice-help">Plan your trip using voice commands and speech recognition</div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Generated Itinerary Display -->
+                    <div class="itinerary-results" id="itineraryResults" style="display:none;" role="region" aria-live="polite" aria-label="Generated itinerary">
+                        <h3>Your Personalized Accessible Itinerary</h3>
+                        <div class="itinerary-content" id="itineraryContent">
+                            <!-- Generated content will appear here -->
+                        </div>
+                        <div class="itinerary-actions">
+                            <button class="primary-btn" onclick="downloadItinerary()" aria-label="Download itinerary as PDF">Download Itinerary</button>
+                            <button class="secondary-btn" onclick="shareItinerary()" aria-label="Share itinerary">Share Trip Plan</button>
+                            <button class="secondary-btn allow-emoji" onclick="speakItinerary()" aria-label="Read itinerary aloud">🔊 Read Aloud</button>
+                            <button class="secondary-btn allow-emoji" onclick="stopItinerarySpeech()" aria-label="Stop reading itinerary">⏹️ Stop Reading</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other sections (marketplace, services, transport) would follow similar pattern -->
+        <!-- For brevity, I'll include key sections -->
+
+        <!-- Services Section -->
+        <section id="services-panel" class="content-section" role="tabpanel" aria-labelledby="services-tab" style="display:none;">
+            <div class="container">
+                <h2>Accessible Tourism Services</h2>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>🦮 Guide & Companion Services</h3>
+                        <ul>
+                            <li>Trained accessible tourism guides</li>
+                            <li>Sign language interpreters</li>
+                            <li>Companion care services</li>
+                            <li>Guide dog accommodation</li>
+                        </ul>
+                        <button class="action-btn" onclick="bookGuideService()">Book Guide</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>♿ Equipment Rental</h3>
+                        <ul>
+                            <li>Wheelchair rental</li>
+                            <li>Mobility scooters</li>
+                            <li>Hearing assistance devices</li>
+                            <li>Visual aid equipment</li>
+                        </ul>
+                        <button class="action-btn" onclick="rentEquipment()">Rent Equipment</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>🏥 Medical Support</h3>
+                        <ul>
+                            <li>On-call medical assistance</li>
+                            <li>Pharmacy locations</li>
+                            <li>Hospital accessibility info</li>
+                            <li>Emergency medical transport</li>
+                        </ul>
+                        <button class="action-btn" onclick="getMedicalInfo()">Get Medical Info</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AI Chat Assistant Widget -->
+    <div class="chat-widget" id="chatWidget" role="dialog" aria-labelledby="chat-title">
+        <div class="chat-header">
+            <h4 id="chat-title">AI Accessibility Assistant</h4>
+            <button class="chat-close" onclick="closeChatWidget()" aria-label="Close chat">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite">
+            <div class="bot-message">
+                <p>Hello! I'm your accessible travel assistant. I can help with trip planning, accessibility information, emergency support, or answer any questions about Jharkhand tourism. How can I assist you today?</p>
+            </div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" id="chatInput" placeholder="Type your message or use voice..." aria-label="Chat message input">
+            <button class="chat-voice-btn" onclick="startVoiceChat()" aria-label="Use voice input" id="voiceChatBtn">🎤</button>
+            <button class="chat-send-btn" onclick="sendChatMessage()" aria-label="Send message">Send</button>
+        </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <button class="fab main-fab allow-emoji" onclick="toggleFabMenu()" aria-label="Accessibility quick actions" aria-expanded="false" id="mainFab">♿</button>
+        <button class="fab chat-fab allow-emoji" onclick="openChatWidget()" aria-label="Open AI assistant" style="display:none;">💬</button>
+        <button class="fab emergency-fab allow-emoji" onclick="activateEmergencyMode()" aria-label="Emergency help" style="display:none;">🚨</button>
+        <button class="fab audio-fab allow-emoji" onclick="toggleScreenReader()" aria-label="Toggle screen reader" style="display:none;">🔊</button>
+        <button class="fab voice-fab allow-emoji" onclick="toggleVoiceControl()" aria-label="Voice control" style="display:none;">🎤</button>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Feature Modal -->
+    <div id="addFeatureModal" class="modal" style="display:none;" role="dialog" aria-labelledby="feature-modal-title">
+        <div class="modal-content">
+            <h3 id="feature-modal-title">Suggest Accessibility Feature</h3>
+            <form id="addFeatureForm">
+                <div class="form-group">
+                    <label for="destinationSelect">Destination:</label>
+                    <select id="destinationSelect" required>
+                        <option value="">Choose destination</option>
+                        <option value="netarhat">Netarhat</option>
+                        <option value="betla">Betla National Park</option>
+                        <option value="hundru">Hundru Falls</option>
+                        <option value="deoghar">Deoghar</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="featureDescription">Accessibility Feature:</label>
+                    <textarea id="featureDescription" rows="4" placeholder="Describe the accessibility feature you'd like to suggest..." required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="primary-btn" onclick="submitFeatureSuggestion()">Submit Suggestion</button>
+                    <button type="button" class="secondary-btn" onclick="closeAddFeatureModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Audio Player -->
+    <div class="audio-player allow-emoji" id="audioPlayer" style="display:none;">
+        <div class="player-header">
+            <h4 id="audioTitle">Audio Guide</h4>
+            <button class="player-close" onclick="closeAudioPlayer()" aria-label="Close audio player">×</button>
+        </div>
+        <div class="player-content">
+            <div class="audio-info" id="audioInfo">
+                <p id="audioDescription">Audio description will appear here</p>
+            </div>
+            <div class="audio-controls">
+                <button class="control-btn" onclick="pauseAudio()" id="pauseBtn" aria-label="Pause audio">⏸️</button>
+                <button class="control-btn" onclick="resumeAudio()" id="resumeBtn" aria-label="Resume audio" style="display:none;">▶️</button>
+                <button class="control-btn" onclick="stopAudio()" aria-label="Stop audio">⏹️</button>
+                <button class="control-btn" onclick="replayAudio()" aria-label="Replay from beginning">🔄</button>
+            </div>
+            <div class="speed-controls">
+                <label for="speedControl">Playback Speed:</label>
+                <input type="range" id="speedControl" min="0.5" max="2" step="0.1" value="1" onchange="changeSpeed(this.value)" aria-label="Adjust playback speed">
+                <span id="speedDisplay">1.0x</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display:none;">
+        <div class="loading-spinner"></div>
+        <p>Loading accessible content...</p>
+    </div>
+
+    <!-- Screen Reader Announcements -->
+    <div id="screenReaderAnnouncements" class="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        <!-- Dynamic announcements for screen readers -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

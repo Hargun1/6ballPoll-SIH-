@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Virtual Tour - Netarhat Hill Station</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #1B4332;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 15px 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, #1B4332 0%, #2D5A3D 100%);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .hill-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #D2001C, #FF1D3C);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    .menu {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+      z-index: 10;
+      background: rgba(27, 67, 50, 0.9);
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: 2px solid #FFD60A;
+      backdrop-filter: blur(10px);
+    }
+
+    button {
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #D2001C, #FF1D3C);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(210, 0, 28, 0.4);
+    }
+
+    button.active {
+      background: linear-gradient(135deg, #FFD60A, #FFA500);
+      color: #1B4332;
+      box-shadow: 0 0 15px rgba(255, 214, 10, 0.6);
+    }
+
+    a.back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: linear-gradient(135deg, #D2001C, #FF1D3C);
+      color: white;
+      text-decoration: none;
+      border-radius: 20px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    a.back:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(210, 0, 28, 0.4);
+    }
+
+    a-scene {
+      width: 100%;
+      height: calc(100vh - 80px);
+    }
+
+    .info-panel {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: rgba(27, 67, 50, 0.9);
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #FFD60A;
+      backdrop-filter: blur(10px);
+      z-index: 10;
+      max-width: 600px;
+      margin: 0 auto;
+      color: white;
+    }
+
+    .info-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #FFD60A;
+    }
+
+    .info-description {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 10px 15px;
+        font-size: 1.1rem;
+      }
+
+      .menu {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 15px;
+      }
+
+      button {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+      }
+
+      .info-panel {
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="hill-icon">🏔️</div>
+      <div>Netarhat Hill Station - Virtual Tour</div>
+    </div>
+    <a href="index.html" class="back">← Back to Destinations</a>
+  </header>
+
+  <!-- Navigation buttons for hill station areas -->
+  <div class="menu">
+    <button onclick="changeView('netarhatnigga1.jpg', 'Sunrise Point')" class="active">Sunrise Point</button>
+    <button onclick="changeView('netarhatnigga2.jpg', 'Forest Walk')">Forest Walk</button>
+    <button onclick="changeView('netarhatnigga3.jpg', 'Valley View')">Valley View</button>
+  </div>
+
+  <!-- VR Scene -->
+  <a-scene>
+    <a-sky id="sky" src="netarhatnigga1.jpg" rotation="0 -90 0"></a-sky>
+    <a-entity camera look-controls position="0 1.6 0"></a-entity>
+  </a-scene>
+
+  <!-- Information Panel -->
+  <div class="info-panel">
+    <div class="info-title" id="location-title">Sunrise Point</div>
+    <div class="info-description" id="location-description">
+      Welcome to Netarhat, known as the "Queen of Chotanagpur" hill station. 
+      This sunrise point offers breathtaking views and pleasant weather throughout the year. 
+      Experience the serene beauty and panoramic vistas that make this destination a nature lover's paradise.
+    </div>
+  </div>
+
+  <script>
+    const locationInfo = {
+      'Sunrise Point': {
+        title: 'Sunrise Point',
+        description: 'Welcome to Netarhat, known as the "Queen of Chotanagpur" hill station. This sunrise point offers breathtaking views and pleasant weather throughout the year. Experience the serene beauty and panoramic vistas that make this destination a nature lover\'s paradise.'
+      },
+      'Forest Walk': {
+        title: 'Forest Walk',
+        description: 'Take a peaceful walk through the dense forests of Netarhat, where you can enjoy the cool mountain air and the sounds of nature. The forest trails offer a perfect escape from the hustle and bustle of city life, providing a tranquil environment for relaxation and rejuvenation.'
+      },
+      'Valley View': {
+        title: 'Valley View',
+        description: 'From this elevated viewpoint, marvel at the stunning valley below with its rolling hills and lush greenery. The valley view from Netarhat offers a spectacular perspective of the surrounding landscape, making it a perfect spot for photography and contemplation.'
+      }
+    };
+
+    function changeView(image, location) {
+      // Update the VR scene
+      document.querySelector('#sky').setAttribute('src', image);
+      
+      // Update active button
+      document.querySelectorAll('.menu button').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      // Update information panel
+      const info = locationInfo[location];
+      if (info) {
+        document.getElementById('location-title').textContent = info.title;
+        document.getElementById('location-description').textContent = info.description;
+      }
+    }
+
+    // Add smooth transitions
+    document.addEventListener('DOMContentLoaded', function() {
+      const sky = document.querySelector('#sky');
+      sky.addEventListener('load', function() {
+        sky.style.opacity = '0';
+        sky.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => {
+          sky.style.opacity = '1';
+        }, 100);
+      });
+    });
+  </script>
+
+<script src='/6BallPool/6BallPoolHack/theme/theme.js'></script>
+</body>
+</html>

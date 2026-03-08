@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jharkhand Tourism Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="animations.css">
+
+  <style>
+    :root {
+      --bg-color: white;
+      --text-color: #013710;
+      --card-bg: #caefdc;
+      --highlight: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: var(--card-bg);
+      border-bottom: 2px solid var(--text-color);
+    }
+
+    header h1 {
+      margin: 0;
+      color: var(--text-color);
+    }
+
+    main {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slideUp 0.8s ease forwards;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    /* Stats Section */
+    .stats {
+      display: flex;
+      gap: 15px;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      flex: 1;
+      min-width: 150px;
+      background: var(--bg-color);
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid #164128;
+    }
+
+    /* Charts Section */
+    .charts {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    @media(max-width: 800px) {
+      .charts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #map {
+      height: 450px;
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .leaflet-popup-content {
+      color: var(--bg-color);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Jharkhand Tourism Analytics Dashboard</h1>
+  </header>
+
+  <main>
+    <!-- Stats Full Width -->
+    <div class="card">
+      <h2>Analytics Overview</h2>
+      <div class="stats">
+        <div class="stat-box">
+          <h3>12,540</h3>
+          <p>Total Visitors</p>
+        </div>
+        <div class="stat-box">
+          <h3>+18%</h3>
+          <p>Increase from Last Year</p>
+        </div>
+        <div class="stat-box">
+          <h3>₹5.2 Cr</h3>
+          <p>Total Revenue</p>
+        </div>
+        <div class="stat-box">
+          <h3>3.5 Days</h3>
+          <p>Avg Stay Duration</p>
+        </div>
+        <div class="stat-box">
+          <h3>Netarhat</h3>
+          <p>Most Popular Spot</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Graph + Pie -->
+    <div class="charts">
+      <div class="card">
+        <h2>Visitor Trends</h2>
+        <canvas id="visitorChart"></canvas>
+      </div>
+      <div class="card">
+        <h2>Visitors by Destination</h2>
+        <canvas id="touristPie"></canvas>
+      </div>
+    </div>
+
+    <!-- Map Full Width -->
+    <div class="card">
+      <h2>Tourist Hotspots</h2>
+      <div id="map"></div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // ==== MAP ====
+    const map = L.map('map').setView([23.6, 85.3], 7);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const sites = {
+      "Netarhat": [23.4764, 84.2674],
+      "Patratu": [23.6612, 85.2910],
+      "Betla National Park": [23.9031, 84.1988],
+      "Hundru Falls": [23.3896, 85.4813],
+      "Deoghar": [24.4828, 86.6944]
+    };
+
+    const siteImages = {
+      "Netarhat": "images/Netarhat.jpg",
+      "Patratu": "images/Patratu_Valley.jpg",
+      "Betla National Park": "images/Betla National Park.jpg",
+      "Hundru Falls": "images/Hundru falls.jpg",
+      "Deoghar": "images/deoghar.jpg"
+    };
+
+    for (let site in sites) {
+      const marker = L.marker(sites[site]).addTo(map);
+      const popupContent = `
+        <div style="text-align:center;">
+          <b>${site}</b><br>
+          <img src="${siteImages[site]}" alt="${site}" style="width:160px;height:auto;border-radius:8px;margin-top:8px;">
+        </div>
+      `;
+      marker.bindPopup(popupContent);
+    }
+
+    // ==== CURVE GRAPH ====
+    const ctx = document.getElementById('visitorChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
+        datasets: [{
+          label: "Visitors",
+          data: [1200, 1900, 3000, 2500, 3200, 4100, 3800],
+          borderColor: "#003300",
+          backgroundColor: "rgba(212,244,221,0.2)",
+          tension: 0.4,
+          fill: true,
+          pointBackgroundColor: "#003300"
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: "003300" } } },
+        scales: {
+          x: { ticks: { color: "#003300" } },
+          y: { ticks: { color: "#003300" } }
+        }
+      }
+    });
+
+    // ==== PIE CHART (Visitors by 5 Places) ====
+    const pieCtx = document.getElementById('touristPie').getContext('2d');
+    new Chart(pieCtx, {
+      type: 'pie',
+      data: {
+        labels: ["Netarhat", "Patratu", "Betla NP", "Hundru Falls", "Deoghar"],
+        datasets: [{
+          data: [4200, 2800, 1500, 2200, 1840],
+          backgroundColor: ["#4caf50", "#81c784", "#a5d6a7", "#66bb6a", "#388e3c"],
+          borderColor: "#14281d"
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { labels: { color: "003300" } },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return `${context.label}: ${context.raw} visitors`;
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

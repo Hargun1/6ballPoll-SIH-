@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourism Analytics Dashboard - Jharkhand Tourism</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta name="description" content="Advanced Tourism Analytics Dashboard for Jharkhand Tourism Department">
+</head>
+<body class="admin-body">
+    <!-- Professional Header -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <div class="logo">
+                Jharkhand Tourism
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#destinations">Destinations</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="admin-login.html">Admin Portal</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="header-content">
+                <div>
+                    <h1 style="font-size: 2.5rem; margin: 0; color: var(--text-dark);">
+                        Tourism Analytics Dashboard
+                    </h1>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 1.1rem;">AI-Powered Tourism Feedback Management System</p>
+                </div>
+                <div class="header-actions">
+                    <button id="logoutBtn" class="action-btn warning">
+                        Logout
+                    </button>
+                    <button id="refreshData" class="action-btn">
+                        Refresh Data
+                    </button>
+                    <button id="exportReport" class="action-btn export">
+                        Export Report
+                    </button>
+                    <span class="last-updated" style="font-size: 0.9rem; color: var(--text-muted);">
+                        Last Updated: <span id="lastUpdateTime">--</span>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Layout -->
+        <div class="dashboard-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="admin-nav">
+                    <button class="nav-btn active" data-section="overview">
+                        Overview
+                    </button>
+                    <button class="nav-btn" data-section="sentiment">
+                        Sentiment Analysis
+                    </button>
+                    <button class="nav-btn" data-section="destinations">
+                        Destinations
+                    </button>
+                    <button class="nav-btn" data-section="feedback-list">
+                        All Feedback
+                    </button>
+                    <button class="nav-btn" data-section="reports">
+                        Reports
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Overview Section -->
+                <section id="overview" class="dashboard-section active">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: var(--text-dark); display: flex; align-items: center; gap: 1rem;">
+                        <i class="fas fa-chart-pie" style="color: var(--accent-color);"></i>
+                        Dashboard Overview
+                    </h2>
+                    
+                    <!-- Stats Overview -->
+                    <div class="stats-overview">
+                        <div class="stat-card">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                                <h3 style="color: var(--text-muted); font-size: 1.1rem; margin: 0;">Total Feedback</h3>
+                                <i class="fas fa-comments" style="color: var(--accent-color); font-size: 1.5rem;"></i>
+                            </div>
+                            <div class="stat-number" id="totalFeedback">0</div>
+                            <div class="stat-trend" id="feedbackTrend">No trend data</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                                <h3 style="color: var(--text-muted); font-size: 1.1rem; margin: 0;">Average Rating</h3>
+                                <i class="fas fa-star" style="color: var(--gold-color); font-size: 1.5rem;"></i>
+                            </div>
+                            <div class="stat-number" id="averageRating">0.0</div>
+                            <div class="stat-trend" id="ratingTrend">No trend data</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                                <h3 style="color: var(--text-muted); font-size: 1.1rem; margin: 0;">Positive Sentiment</h3>
+                                <i class="fas fa-smile" style="color: #28a745; font-size: 1.5rem;"></i>
+                            </div>
+                            <div class="stat-number" id="positiveSentiment">0%</div>
+                            <div class="stat-trend" id="sentimentTrend">No trend data</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                                <h3 style="color: var(--text-muted); font-size: 1.1rem; margin: 0;">Response Rate</h3>
+                                <i class="fas fa-percentage" style="color: var(--accent-color); font-size: 1.5rem;"></i>
+                            </div>
+                            <div class="stat-number" id="responseRate">0%</div>
+                            <div class="stat-trend">Based on visitor estimates</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="charts-grid">
+                        <div class="chart-container">
+                            <h3 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem;">
+                                <i class="fas fa-chart-line" style="color: var(--accent-color);"></i>
+                                Feedback Timeline (Last 30 Days)
+                            </h3>
+                            <canvas id="timelineChart"></canvas>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <h3 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem;">
+                                <i class="fas fa-chart-bar" style="color: var(--accent-color);"></i>
+                                Rating Distribution
+                            </h3>
+                            <canvas id="ratingChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity" style="background: var(--bg-white); padding: 2rem; border-radius: var(--border-radius); box-shadow: var(--shadow-light); border: 1px solid #e9ecef;">
+                        <h3 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem; color: var(--text-dark);">
+                            <i class="fas fa-history" style="color: var(--accent-color);"></i>
+                            Recent Activity
+                        </h3>
+                        <div id="recentActivity" class="activity-list" style="max-height: 400px; overflow-y: auto;">
+                            <div style="text-align: center; color: var(--text-muted); padding: 3rem;">
+                                <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                                <p>No recent activity. Submit some feedback to see data here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sentiment Analysis Section -->
+                <section id="sentiment" class="dashboard-section">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: var(--text-dark); display: flex; align-items: center; gap: 1rem;">
+                        <i class="fas fa-brain" style="color: var(--accent-color);"></i>
+                        AI Sentiment Analysis
+                    </h2>
+                    
+                    <div class="sentiment-overview" style="display: grid; grid-template-columns: 1fr 400px; gap: 3rem; margin-bottom: 4rem;">
+                        <div class="sentiment-stats" style="display: grid; gap: 2rem;">
+                            <div class="sentiment-card positive" style="padding: 2rem; border-radius: var(--border-radius); border: 2px solid rgba(40, 167, 69, 0.3); background: rgba(40, 167, 69, 0.05); transition: var(--transition);">
+                                <h4 style="color: #28a745; margin-bottom: 1rem; font-size: 1.3rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-smile"></i>
+                                    Positive Feedback
+                                </h4>
+                                <div class="sentiment-number" id="positiveCount" style="font-size: 3rem; font-weight: 800; color: #28a745; margin-bottom: 0.5rem;">0</div>
+                                <div class="sentiment-percentage" id="positivePercent" style="font-size: 1.2rem; color: var(--text-muted);">0%</div>
+                            </div>
+                            
+                            <div class="sentiment-card neutral" style="padding: 2rem; border-radius: var(--border-radius); border: 2px solid rgba(255, 193, 7, 0.3); background: rgba(255, 193, 7, 0.05); transition: var(--transition);">
+                                <h4 style="color: #ffc107; margin-bottom: 1rem; font-size: 1.3rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-meh"></i>
+                                    Neutral Feedback
+                                </h4>
+                                <div class="sentiment-number" id="neutralCount" style="font-size: 3rem; font-weight: 800; color: #ffc107; margin-bottom: 0.5rem;">0</div>
+                                <div class="sentiment-percentage" id="neutralPercent" style="font-size: 1.2rem; color: var(--text-muted);">0%</div>
+                            </div>
+                            
+                            <div class="sentiment-card negative" style="padding: 2rem; border-radius: var(--border-radius); border: 2px solid rgba(220, 53, 69, 0.3); background: rgba(220, 53, 69, 0.05); transition: var(--transition);">
+                                <h4 style="color: #dc3545; margin-bottom: 1rem; font-size: 1.3rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-frown"></i>
+                                    Negative Feedback
+                                </h4>
+                                <div class="sentiment-number" id="negativeCount" style="font-size: 3rem; font-weight: 800; color: #dc3545; margin-bottom: 0.5rem;">0</div>
+                                <div class="sentiment-percentage" id="negativePercent" style="font-size: 1.2rem; color: var(--text-muted);">0%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="sentiment-chart-container" style="background: var(--bg-white); padding: 2rem; border-radius: var(--border-radius); display: flex; justify-content: center; align-items: center; border: 1px solid #e9ecef; box-shadow: var(--shadow-light);">
+                            <canvas id="sentimentChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- AI Insights -->
+                    <div class="sentiment-insights" style="margin-bottom: 4rem;">
+                        <h3 style="font-size: 2rem; margin-bottom: 2rem; color: var(--text-dark); display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-lightbulb" style="color: var(--gold-color);"></i>
+                            AI-Generated Insights
+                        </h3>
+                        <div id="sentimentInsights" class="insights-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                            <div class="insight-card" style="background: var(--bg-white); padding: 2rem; border-radius: var(--border-radius); border-left: 4px solid var(--accent-color); transition: var(--transition); box-shadow: var(--shadow-light);">
+                                <h4 style="color: var(--accent-color); margin-bottom: 1rem; font-size: 1.3rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-rocket"></i>
+                                    Getting Started
+                                </h4>
+                                <p style="color: var(--text-muted); line-height: 1.6;">Submit visitor feedback to generate AI-powered sentiment insights and recommendations.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keyword Analysis -->
+                    <div class="keyword-analysis">
+                        <h3 style="font-size: 2rem; margin-bottom: 2rem; color: var(--text-dark); display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-tags" style="color: var(--accent-color);"></i>
+                            Keyword Analysis
+                        </h3>
+                        <div class="keyword-sections" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+                            <div class="keyword-section" style="background: var(--bg-white); padding: 2rem; border-radius: var(--border-radius); box-shadow: var(--shadow-light); border: 1px solid #e9ecef;">
+                                <h4 style="margin-bottom: 1.5rem; color: var(--text-dark); font-size: 1.3rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-thumbs-up" style="color: #28a745;"></i>
+                                    Most Mentioned Positive Aspects
+                                </h4>
+                                <div id="positiveKeywords" class="keyword-cloud" style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                                    <p style="color: var(--text-muted); text-align: center; width: 100%;">No positive keywords found yet</p>
+                                </div>
+                            </div>
+                            
+                            <div class="keyword-section" style="background: var(--bg-white); padding: 2rem; border-radius: var(--border-radius); box-shadow: var(--shadow-light); border: 1px solid #e9ecef;">
+                                <h4 style="margin-bottom: 1.5rem; color: var(--text-dark); font-size: 1.3rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-exclamation-triangle" style="color: #dc3545;"></i>
+                                    Areas for Improvement
+                                </h4>
+                                <div id="negativeKeywords" class="keyword-cloud" style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                                    <p style="color: var(--text-muted); text-align: center; width: 100%;">No negative keywords found yet</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Destinations Section -->
+                <section id="destinations" class="dashboard-section">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: var(--text-dark); display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-map-marked-alt" style="color: var(--accent-color);"></i>
+                        Destination Performance
+                    </h2>
+                    
+                    <div class="destination-filters" style="display: flex; gap: 2rem; margin-bottom: 3rem; justify-content: center; flex-wrap: wrap;">
+                        <select id="destinationFilter" style="background: var(--bg-white); color: var(--text-dark); border: 2px solid #e9ecef; border-radius: var(--border-radius); padding: 1rem 1.5rem; font-size: 1rem; cursor: pointer; transition: var(--transition);">
+                            <option value="">All Destinations</option>
+                        </select>
+                        <select id="timeRangeFilter" style="background: var(--bg-white); color: var(--text-dark); border: 2px solid #e9ecef; border-radius: var(--border-radius); padding: 1rem 1.5rem; font-size: 1rem; cursor: pointer; transition: var(--transition);">
+                            <option value="7">Last 7 days</option>
+                            <option value="30">Last 30 days</option>
+                            <option value="90">Last 3 months</option>
+                            <option value="365">Last year</option>
+                            <option value="all" selected>All time</option>
+                        </select>
+                    </div>
+
+                    <div id="destinationPerformance" class="destination-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+                        <div style="text-align: center; color: var(--text-muted); padding: 4rem; grid-column: 1 / -1;">
+                            <i class="fas fa-map" style="font-size: 4rem; margin-bottom: 2rem; opacity: 0.5;"></i>
+                            <p style="font-size: 1.2rem;">No destination data available. Submit feedback for different destinations to see performance metrics.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Feedback List Section -->
+                <section id="feedback-list" class="dashboard-section">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: var(--text-dark); display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-list" style="color: var(--accent-color);"></i>
+                        All Feedback
+                    </h2>
+                    
+                    <div class="feedback-filters" style="display: flex; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                        <input type="search" id="searchFeedback" placeholder="Search feedback..." style="flex: 1; min-width: 250px; padding: 1rem 1.5rem; background: var(--bg-white); border: 2px solid #e9ecef; border-radius: var(--border-radius); color: var(--text-dark); font-size: 1rem; transition: var(--transition);">
+                        <select id="sentimentFilterList" style="background: var(--bg-white); color: var(--text-dark); border: 2px solid #e9ecef; border-radius: var(--border-radius); padding: 1rem 1.5rem; font-size: 1rem; cursor: pointer;">
+                            <option value="">All Sentiments</option>
+                            <option value="positive">Positive</option>
+                            <option value="neutral">Neutral</option>
+                            <option value="negative">Negative</option>
+                        </select>
+                        <select id="ratingFilterList" style="background: var(--bg-white); color: var(--text-dark); border: 2px solid #e9ecef; border-radius: var(--border-radius); padding: 1rem 1.5rem; font-size: 1rem; cursor: pointer;">
+                            <option value="">All Ratings</option>
+                            <option value="5">5 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="2">2 Stars</option>
+                            <option value="1">1 Star</option>
+                        </select>
+                    </div>
+
+                    <div id="feedbackTable" class="feedback-table-container" style="background: var(--bg-white); border-radius: var(--border-radius); overflow: hidden; border: 1px solid #e9ecef; box-shadow: var(--shadow-light);">
+                        <div style="text-align: center; padding: 4rem; color: var(--text-muted);">
+                            <i class="fas fa-inbox" style="font-size: 4rem; margin-bottom: 2rem; opacity: 0.5;"></i>
+                            <p style="font-size: 1.2rem;">No feedback data available. Visitor feedback will appear here once submitted.</p>
+                        </div>
+                    </div>
+                    <div class="pagination" id="pagination" style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;"></div>
+                </section>
+
+                <!-- Reports Section -->
+                <section id="reports" class="dashboard-section">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: var(--text-dark); display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-file-alt" style="color: var(--accent-color);"></i>
+                        Reports & Export
+                    </h2>
+                    
+                    <div class="report-controls" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 4rem;">
+                        <div class="report-options" style="background: var(--bg-white); padding: 3rem; border-radius: var(--border-radius); box-shadow: var(--shadow-light); border: 1px solid #e9ecef;">
+                            <h3 style="margin-bottom: 2rem; color: var(--text-dark); font-size: 1.8rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-cog" style="color: var(--accent-color);"></i>
+                                Generate Report
+                            </h3>
+                            
+                            <div class="form-group">
+                                <label for="reportType" style="display: block; margin-bottom: 0.8rem; font-weight: 600; color: var(--text-dark);">Report Type</label>
+                                <select id="reportType" style="width: 100%; padding: 1rem 1.5rem; background: var(--bg-white); border: 2px solid #e9ecef; border-radius: var(--border-radius); color: var(--text-dark); font-size: 1rem;">
+                                    <option value="summary">Executive Summary</option>
+                                    <option value="detailed">Detailed Analysis</option>
+                                    <option value="sentiment">Sentiment Report</option>
+                                    <option value="destination">Destination Performance</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="reportPeriod" style="display: block; margin-bottom: 0.8rem; font-weight: 600; color: var(--text-dark);">Time Period</label>
+                                <select id="reportPeriod" style="width: 100%; padding: 1rem 1.5rem; background: var(--bg-white); border: 2px solid #e9ecef; border-radius: var(--border-radius); color: var(--text-dark); font-size: 1rem;">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30">Last 30 days</option>
+                                    <option value="90">Last 3 months</option>
+                                    <option value="365">Last year</option>
+                                    <option value="all">All time</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="reportFormat" style="display: block; margin-bottom: 0.8rem; font-weight: 600; color: var(--text-dark);">Export Format</label>
+                                <select id="reportFormat" style="width: 100%; padding: 1rem 1.5rem; background: var(--bg-white); border: 2px solid #e9ecef; border-radius: var(--border-radius); color: var(--text-dark); font-size: 1rem;">
+                                    <option value="json">JSON Data</option>
+                                    <option value="csv">CSV Data</option>
+                                </select>
+                            </div>
+                            
+                            <button id="generateReport" class="generate-btn" style="background: var(--gradient-accent); color: var(--text-light); border: none; padding: 1.2rem 2rem; border-radius: var(--border-radius); font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: var(--transition); width: 100%; margin-top: 2rem; text-transform: uppercase; letter-spacing: 0.5px;">
+                                <i class="fas fa-file-download"></i>
+                                Generate Report
+                            </button>
+                        </div>
+
+                        <div class="data-management" style="background: var(--bg-white); padding: 3rem; border-radius: var(--border-radius); box-shadow: var(--shadow-light); border: 1px solid #e9ecef;">
+                            <h3 style="margin-bottom: 2rem; color: var(--text-dark); font-size: 1.8rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-database" style="color: var(--accent-color);"></i>
+                                Data Management
+                            </h3>
+                            
+                            <div class="management-actions" style="display: flex; flex-direction: column; gap: 1rem;">
+                                <button id="backupData" class="action-btn" style="padding: 1rem 1.5rem; background: var(--gradient-primary); color: var(--text-light); border: none; border-radius: var(--border-radius); font-weight: 600; cursor: pointer; transition: var(--transition);">
+                                    <i class="fas fa-save"></i>
+                                    Backup Data
+                                </button>
+                                <button id="clearOldData" class="action-btn warning" style="padding: 1rem 1.5rem; background: #ffc107; color: var(--text-dark); border: none; border-radius: var(--border-radius); font-weight: 600; cursor: pointer; transition: var(--transition);">
+                                    <i class="fas fa-trash"></i>
+                                    Clear Old Data
+                                </button>
+                                <button id="resetAnalytics" class="action-btn danger" style="padding: 1rem 1.5rem; background: #dc3545; color: var(--text-light); border: none; border-radius: var(--border-radius); font-weight: 600; cursor: pointer; transition: var(--transition);">
+                                    <i class="fas fa-redo"></i>
+                                    Reset Analytics
+                                </button>
+                            </div>
+                            
+                            <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(255, 214, 10, 0.1); border-radius: var(--border-radius); border-left: 4px solid var(--gold-color);">
+                                <h4 style="color: var(--gold-color); margin-bottom: 1rem; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Quick Start Guide
+                                </h4>
+                                <ol style="color: var(--text-muted); line-height: 1.8; padding-left: 1.5rem;">
+                                    <li>Go to the <a href="feedback.html" style="color: var(--accent-color); text-decoration: none;">Feedback Form</a> to submit sample feedback</li>
+                                    <li>Return to this dashboard to see real-time analytics</li>
+                                    <li>Explore different sections using the sidebar navigation</li>
+                                    <li>Generate reports using the controls above</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="adminNotification" class="notification"></div>
+
+    <!-- JavaScript -->
+    <script src="admin.js"></script>
+    
+    <!-- Enhanced JavaScript -->
+    <script>
+        // Check authentication
+        if (sessionStorage.getItem('adminLoggedIn') !== 'true') {
+            window.location.href = 'admin-login.html';
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Update last updated time
+        function updateLastUpdatedTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString();
+            document.getElementById('lastUpdateTime').textContent = timeString;
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            updateLastUpdatedTime();
+            
+            // Set up navigation
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const sections = document.querySelectorAll('.dashboard-section');
+            
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetSection = this.dataset.section;
+                    
+                    // Update active states
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    sections.forEach(section => section.classList.remove('active'));
+                    document.getElementById(targetSection).classList.add('active');
+                });
+            });
+
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    sessionStorage.removeItem('adminLoggedIn');
+                    sessionStorage.removeItem('loginTime');
+                    window.location.href = 'admin-login.html';
+                }
+            });
+
+            // Refresh data
+            document.getElementById('refreshData').addEventListener('click', function() {
+                const btn = this;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    updateLastUpdatedTime();
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    showNotification('Data refreshed successfully!', 'success');
+                }, 2000);
+            });
+
+            // Export report
+            document.getElementById('exportReport').addEventListener('click', function() {
+                const btn = this;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Exporting...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    showNotification('Report exported successfully!', 'success');
+                }, 2000);
+            });
+
+            // Generate report
+            document.getElementById('generateReport').addEventListener('click', function() {
+                const btn = this;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    showNotification('Report generated successfully!', 'success');
+                }, 3000);
+            });
+
+            // Data management actions
+            document.getElementById('backupData').addEventListener('click', function() {
+                showNotification('Data backup initiated...', 'info');
+            });
+
+            document.getElementById('clearOldData').addEventListener('click', function() {
+                if (confirm('Are you sure you want to clear old data? This action cannot be undone.')) {
+                    showNotification('Old data cleared successfully!', 'success');
+                }
+            });
+
+            document.getElementById('resetAnalytics').addEventListener('click', function() {
+                if (confirm('Are you sure you want to reset all analytics? This action cannot be undone.')) {
+                    showNotification('Analytics reset successfully!', 'success');
+                }
+            });
+        });
+
+        function showNotification(message, type) {
+            const notification = document.getElementById('adminNotification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        // Add hover effects to cards
+        document.querySelectorAll('.stat-card, .sentiment-card, .insight-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.boxShadow = 'var(--shadow-medium)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'var(--shadow-light)';
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+<script src='/6BallPool/6BallPoolHack/theme/theme.js'></script>
+</body>
+</html>

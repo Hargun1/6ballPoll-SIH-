@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Jharkhand - Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-brand">
+                <h1>Discover Jharkhand - Marketplace</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-section="home">Home</a>
+                <a href="#" class="nav-link" data-section="handicrafts">Handicrafts</a>
+                <a href="#" class="nav-link" data-section="homestays">Homestays</a>
+                <a href="#" class="nav-link" data-section="events">Events</a>
+                <a href="#" class="nav-link">My Cart <span class="cart-count" id="cartCount">0</span></a>
+                <a href="#" class="nav-link">Profile</a>
+            </div>
+            <div class="nav-search">
+                <input type="search" placeholder="Search marketplace..." class="search-input" id="searchInput">
+                <button class="btn btn--primary" id="searchBtn">Search</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <h2>Welcome to Jharkhand's Cultural Marketplace</h2>
+                    <p>Discover authentic handicrafts, experience tribal homestays, and join cultural events</p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Verified Artisans</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Homestays</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Cultural Events</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="category-showcase">
+                <div class="container">
+                    <h3>Explore Our Categories</h3>
+                    <div class="category-grid">
+                        <div class="category-card" data-section="handicrafts">
+                            <h4>Handicrafts</h4>
+                            <p>Traditional Dokra art, bamboo crafts, and tribal textiles</p>
+                            <button class="btn btn--secondary">Explore Handicrafts</button>
+                        </div>
+                        <div class="category-card" data-section="homestays">
+                            <h4>Homestays</h4>
+                            <p>Experience authentic tribal lifestyle and hospitality</p>
+                            <button class="btn btn--secondary">Find Homestays</button>
+                        </div>
+                        <div class="category-card" data-section="events">
+                            <h4>Cultural Events</h4>
+                            <p>Join festivals, workshops, and traditional ceremonies</p>
+                            <button class="btn btn--secondary">View Events</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Handicrafts Section -->
+        <section id="handicrafts" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Handicrafts</h2>
+                    <div class="filters">
+                        <select class="form-control" id="craftCategory">
+                            <option value="">All Categories</option>
+                            <option value="Dokra Art">Dokra Art</option>
+                            <option value="Bamboo Crafts">Bamboo Crafts</option>
+                            <option value="Traditional Textiles">Traditional Textiles</option>
+                            <option value="Tribal Jewelry">Tribal Jewelry</option>
+                            <option value="Stone Carvings">Stone Carvings</option>
+                            <option value="Pottery">Pottery</option>
+                        </select>
+                        <select class="form-control" id="craftSort">
+                            <option value="popularity">Sort by Popularity</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="newest">Newest First</option>
+                        </select>
+                        <div class="price-range">
+                            <input type="range" id="priceRange" min="0" max="5000" value="5000">
+                            <span>Max: ₹<span id="maxPrice">5000</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="products-grid" id="handicraftsGrid">
+                    <!-- Products will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Homestays Section -->
+        <section id="homestays" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Homestays</h2>
+                    <div class="filters">
+                        <select class="form-control" id="homestayLocation">
+                            <option value="">All Locations</option>
+                            <option value="Netarhat">Netarhat</option>
+                            <option value="Betla">Betla</option>
+                            <option value="Ranchi">Ranchi</option>
+                            <option value="Khunti">Khunti</option>
+                            <option value="Dumka">Dumka</option>
+                        </select>
+                        <select class="form-control" id="homestaySort">
+                            <option value="rating">Highest Rated</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="reviews">Most Reviews</option>
+                        </select>
+                        <div class="price-range">
+                            <input type="range" id="homestayPriceRange" min="0" max="5000" value="5000">
+                            <span>Max: ₹<span id="homestayMaxPrice">5000</span>/night</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="homestays-grid" id="homestaysGrid">
+                    <!-- Homestays will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Cultural Events</h2>
+                    <div class="filters">
+                        <select class="form-control" id="eventType">
+                            <option value="">All Types</option>
+                            <option value="Cultural Festival">Cultural Festival</option>
+                            <option value="Cultural Workshop">Cultural Workshop</option>
+                            <option value="Traditional Ceremony">Traditional Ceremony</option>
+                            <option value="Music & Dance">Music & Dance</option>
+                        </select>
+                        <select class="form-control" id="eventLocation">
+                            <option value="">All Locations</option>
+                            <option value="Ranchi">Ranchi</option>
+                            <option value="Khunti">Khunti</option>
+                            <option value="Netarhat">Netarhat</option>
+                            <option value="Dumka">Dumka</option>
+                        </select>
+                        <input type="date" class="form-control" id="eventDate" min="2025-01-01">
+                    </div>
+                </div>
+                <div class="events-grid" id="eventsGrid">
+                    <!-- Events will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cartModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <button class="btn btn--outline" id="closeCart">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems">
+                    <p>Your cart is empty</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <strong>Total: ₹<span id="cartTotal">0</span></strong>
+                </div>
+                <button class="btn btn--primary" id="checkoutBtn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment / Checkout Modal -->
+    <div id="paymentModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Checkout</h3>
+                <button class="btn btn--outline" id="closePayment">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="section-header" style="margin-bottom: 16px;">
+                    <h2 style="font-size: 18px;">Choose Payment Method</h2>
+                    <div style="font-weight: 600;">Total: ₹<span id="checkoutTotal">0</span></div>
+                </div>
+
+                <div class="filters" style="margin-bottom: 16px;">
+                    <button class="btn btn--secondary" id="tabUpi">UPI</button>
+                    <button class="btn btn--secondary" id="tabCard">Card</button>
+                </div>
+
+                <!-- UPI Panel -->
+                <div id="upiPanel">
+                    <div class="form-group">
+                        <label class="form-label" for="merchantUpiId">Your UPI ID (receiver)</label>
+                        <input class="form-control" type="text" id="merchantUpiId" placeholder="example@upi">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="merchantName">Your Name (optional)</label>
+                        <input class="form-control" type="text" id="merchantName" placeholder="Merchant name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="paymentNote">Payment Note</label>
+                        <input class="form-control" type="text" id="paymentNote" placeholder="Jharkhand Marketplace order">
+                    </div>
+                    <div class="form-group" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                        <button class="btn btn--primary" id="payUpiBtn">Open UPI App</button>
+                        <button class="btn btn--outline" id="copyUpiLinkBtn">Copy UPI Link</button>
+                    </div>
+                    <div style="margin-top: 8px;">
+                        <img id="upiQr" alt="UPI QR" style="width: 200px; height: 200px; border:1px solid var(--color-border); border-radius: 8px; display:none;"/>
+                    </div>
+                </div>
+
+                <!-- Card Panel -->
+                <div id="cardPanel" class="hidden">
+                    <div class="form-group">
+                        <label class="form-label" for="cardName">Name on Card</label>
+                        <input class="form-control" type="text" id="cardName" placeholder="Full name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="cardNumber">Card Number</label>
+                        <input class="form-control" type="text" id="cardNumber" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000">
+                    </div>
+                    <div style="display:flex; gap:12px;">
+                        <div class="form-group" style="flex:1;">
+                            <label class="form-label" for="cardExpiry">Expiry (MM/YY)</label>
+                            <input class="form-control" type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label class="form-label" for="cardCvv">CVV</label>
+                            <input class="form-control" type="password" id="cardCvv" placeholder="***" maxlength="4">
+                        </div>
+                    </div>
+                    <button class="btn btn--primary" id="payCardBtn">Pay by Card (Demo)</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div style="font-size: 13px; color: var(--color-text-secondary);">Orders are recorded on a lightweight blockchain ledger</div>
+                <div>
+                    <button class="btn btn--outline" id="cancelPaymentBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Returns & Refunds</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Policies</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Verification Process</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <a href="#" target="_blank">Facebook</a>
+                    <a href="#" target="_blank">Instagram</a>
+                    <a href="#" target="_blank">Twitter</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Email: support@discoverjharkhand.com</p>
+                    <p>Phone: +91-9876543210</p>
+                    <p class="powered-by">Powered by Blockchain & AI</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

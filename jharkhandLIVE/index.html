@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jharkhand Live Services - Route Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="container">
+            <h1>Jharkhand Live Services</h1>
+            <p>Smart Route Planning with Shortest Path Algorithm</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="app-grid">
+            <!-- Map Section -->
+            <section class="map-section card">
+                <div class="card__header">
+                    <h2>Interactive Tourism Map</h2>
+                    <div class="location-selectors">
+                        <div class="selector-group">
+                            <label class="form-label">Current Location:</label>
+                            <select id="origin-select" class="form-control">
+                                <option value="">Select origin...</option>
+                            </select>
+                        </div>
+                        <div class="selector-group">
+                            <label class="form-label">Destination:</label>
+                            <select id="destination-select" class="form-control">
+                                <option value="">Select destination...</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="card__body">
+                    <div class="map-container">
+                        <svg id="jharkhand-map" viewBox="0 0 400 300">
+                            <!-- Grid lines -->
+                            <defs>
+                                <pattern id="grid" width="40" height="30" patternUnits="userSpaceOnUse">
+                                    <path d="M 40 0 L 0 0 0 30" fill="none" stroke="rgba(94, 82, 64, 0.1)" stroke-width="1"/>
+                                </pattern>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#grid)" />
+                            
+                            <!-- Map destinations will be added by JavaScript -->
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Route Analysis Section -->
+            <section class="route-analysis card">
+                <div class="card__header">
+                    <h2>Route Analysis</h2>
+                </div>
+                <div class="card__body">
+                    <!-- Route details will be populated by JavaScript -->
+                    <div id="route-details" class="route-details">
+                        <div class="welcome-content">
+                            <h3>🗺️ Smart Route Planning</h3>
+                            <p>Our advanced algorithm analyzes multiple factors to find the optimal route between destinations in Jharkhand:</p>
+                            
+                            <div class="features-grid">
+                                <div class="feature-item">
+                                    <div class="feature-icon">⚡</div>
+                                    <div class="feature-text">
+                                        <strong>Shortest Path</strong><br>
+                                        Dijkstra's algorithm finds the most efficient route
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">🚌</div>
+                                    <div class="feature-text">
+                                        <strong>Transport Options</strong><br>
+                                        Multiple transportation modes with cost estimates
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">⏱️</div>
+                                    <div class="feature-text">
+                                        <strong>Time Estimates</strong><br>
+                                        Realistic travel time calculations
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">💰</div>
+                                    <div class="feature-text">
+                                        <strong>Cost Analysis</strong><br>
+                                        Budget-friendly travel options
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="instructions">
+                                <h4>📋 How to Use:</h4>
+                                <ol>
+                                    <li>Select your <strong>origin</strong> and <strong>destination</strong> from the dropdowns</li>
+                                    <li>Click <strong>"Find Shortest Path"</strong> to start the algorithm</li>
+                                    <li>Watch the interactive pathfinding process</li>
+                                    <li>Click on route markers to see detailed transportation options</li>
+                                    <li>Compare costs and choose your preferred transport mode</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="sample-routes">
+                                <h4>🌟 All Available Routes:</h4>
+                                <div class="route-samples">
+                                    <div class="sample-route">Ranchi → Netarhat (156km, 4h)</div>
+                                    <div class="sample-route">Ranchi → Khunti (45km, 1.5h)</div>
+                                    <div class="sample-route">Ranchi → Hazaribagh (90km, 2.5h)</div>
+                                    <div class="sample-route">Ranchi → Bokaro (130km, 3h)</div>
+                                    <div class="sample-route">Ranchi → Jamshedpur (135km, 3h)</div>
+                                    <div class="sample-route">Netarhat → Betla (25km, 1h)</div>
+                                    <div class="sample-route">Netarhat → Palamu (70km, 2h)</div>
+                                    <div class="sample-route">Betla → Palamu (45km, 1.5h)</div>
+                                    <div class="sample-route">Dumka → Deoghar (68km, 2h)</div>
+                                    <div class="sample-route">Dumka → Hazaribagh (85km, 2.5h)</div>
+                                    <div class="sample-route">Hazaribagh → Bokaro (75km, 2h)</div>
+                                    <div class="sample-route">Bokaro → Jamshedpur (95km, 2.5h)</div>
+                                    <div class="sample-route">Khunti → Betla (120km, 3h)</div>
+                                    <div class="sample-route">Deoghar → Jamshedpur (180km, 4h)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Enhanced algorithm status display -->
+            <div class="algorithm-status">
+                <div id="algorithm-progress" class="progress-info">
+                    <span id="current-step">Ready to calculate shortest path...</span>
+                    <div id="progress-bar" class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Algorithm Control Panel -->
+            <section class="controls-section card">
+                <div class="card__header">
+                    <h3>Algorithm Controls</h3>
+                </div>
+                <div class="card__body">
+                    <div class="control-buttons">
+                        <button id="find-path-btn" class="btn btn--primary" disabled>
+                            Find Shortest Path
+                        </button>
+                        <button id="reset-btn" class="btn btn--secondary">
+                            Reset
+                        </button>
+                    </div>
+                    
+                    <div class="animation-controls">
+                        <label class="form-label">Animation Speed:</label>
+                        <div class="speed-buttons">
+                            <button class="btn btn--sm speed-btn" data-speed="slow">Slow</button>
+                            <button class="btn btn--sm speed-btn active" data-speed="medium">Medium</button>
+                            <button class="btn btn--sm speed-btn" data-speed="fast">Fast</button>
+                        </div>
+                    </div>
+
+                    <div class="legend">
+                        <h4>Legend:</h4>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <div class="legend-color origin"></div>
+                                <span>Origin</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color destination"></div>
+                                <span>Destination</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color visited"></div>
+                                <span>Visited</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color exploring"></div>
+                                <span>Exploring</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color shortest-path"></div>
+                                <span>Shortest Path</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Algorithm Status -->
+            <section class="status-section card">
+                <div class="card__header">
+                    <h3>Algorithm Status</h3>
+                </div>
+                <div class="card__body">
+                    <div id="algorithm-status" class="status-content">
+                        <p>Select origin and destination to start pathfinding</p>
+                    </div>
+                    <div id="path-info" class="path-info hidden">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Total Distance:</span>
+                                <span id="total-distance" class="info-value">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Estimated Time:</span>
+                                <span id="total-time" class="info-value">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Nodes Visited:</span>
+                                <span id="nodes-visited" class="info-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Services -->
+            <section class="services-section card">
+                <div class="card__header">
+                    <h3>Live Services</h3>
+                </div>
+                <div class="card__body">
+                    <div class="services-tabs">
+                        <button class="tab-btn active" data-tab="transport">Transport</button>
+                        <button class="tab-btn" data-tab="weather">Weather</button>
+                        <button class="tab-btn" data-tab="guides">Guides</button>
+                    </div>
+
+                    <div id="transport-tab" class="tab-content active">
+                        <div id="transport-options" class="service-content">
+                            <div class="transport-welcome">
+                                <h4>🚌 Transportation in Jharkhand</h4>
+                                <p>Discover the best transportation options for your journey across Jharkhand's beautiful destinations:</p>
+                                
+                                <div class="transport-types">
+                                    <div class="transport-type">
+                                        <div class="transport-type-icon">🚌</div>
+                                        <div class="transport-type-info">
+                                            <h5>Public Bus (JSRTC)</h5>
+                                            <p><strong>Cost:</strong> ₹2/km | <strong>Availability:</strong> All routes</p>
+                                            <p><strong>Frequency:</strong> Every 30-60 minutes | <strong>Duration:</strong> Standard travel time</p>
+                                            <p>Jharkhand State Road Transport Corporation provides reliable, air-conditioned and non-AC buses with comfortable seating. Book online or at bus stations.</p>
+                                            <div class="transport-features">
+                                                <span class="feature-tag">Economical</span>
+                                                <span class="feature-tag">Regular Service</span>
+                                                <span class="feature-tag">Scenic Routes</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="transport-type">
+                                        <div class="transport-type-icon">🚂</div>
+                                        <div class="transport-type-info">
+                                            <h5>Indian Railways</h5>
+                                            <p><strong>Cost:</strong> ₹1.5/km | <strong>Availability:</strong> Major routes only</p>
+                                            <p><strong>Classes:</strong> AC/Non-AC | <strong>Duration:</strong> Fastest option</p>
+                                            <p>Express and passenger trains connect major cities. Book through IRCTC website or railway stations. Includes sleeper and chair car options.</p>
+                                            <div class="transport-features">
+                                                <span class="feature-tag">Fastest</span>
+                                                <span class="feature-tag">Comfortable</span>
+                                                <span class="feature-tag">Reliable</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="transport-type">
+                                        <div class="transport-type-icon">🚕</div>
+                                        <div class="transport-type-info">
+                                            <h5>Taxi & Cab Services</h5>
+                                            <p><strong>Cost:</strong> ₹12/km | <strong>Availability:</strong> All routes</p>
+                                            <p><strong>Types:</strong> Sedan/SUV | <strong>Duration:</strong> Direct route</p>
+                                            <p>Private taxi services, Ola, Uber, and local cab operators. Door-to-door service with professional drivers. Book via apps or call directly.</p>
+                                            <div class="transport-features">
+                                                <span class="feature-tag">Convenient</span>
+                                                <span class="feature-tag">Door-to-Door</span>
+                                                <span class="feature-tag">Flexible</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="transport-type">
+                                        <div class="transport-type-icon">🚗</div>
+                                        <div class="transport-type-info">
+                                            <h5>Self Drive Car Rental</h5>
+                                            <p><strong>Cost:</strong> ₹8/km | <strong>Availability:</strong> Major cities</p>
+                                            <p><strong>Types:</strong> Hatchback/Sedan/SUV | <strong>Duration:</strong> Your pace</p>
+                                            <p>Rent from Zoomcar, Revv, or local agencies. Perfect for exploring multiple destinations. Includes fuel, insurance, and 24/7 support.</p>
+                                            <div class="transport-features">
+                                                <span class="feature-tag">Freedom</span>
+                                                <span class="feature-tag">Scenic Drives</span>
+                                                <span class="feature-tag">Multi-stop</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="transport-tips">
+                                    <h5>💡 Travel Tips:</h5>
+                                    <ul>
+                                        <li><strong>Book in advance</strong> for train and bus tickets during peak season</li>
+                                        <li><strong>Check weather conditions</strong> before planning road trips</li>
+                                        <li><strong>Carry cash</strong> as digital payments may not be available everywhere</li>
+                                        <li><strong>Plan for extra time</strong> during monsoon season (June-September)</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="transport-note">
+                                    <p><em>💡 Select origin and destination above to see specific transportation options and costs for your route!</em></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="weather-tab" class="tab-content">
+                        <div id="weather-info" class="service-content">
+                            <p>Select locations to see weather information</p>
+                        </div>
+                    </div>
+
+                    <div id="guides-tab" class="tab-content">
+                        <div id="guide-services" class="service-content">
+                            <p>Select locations to see available guides</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Route Details -->
+            <section class="route-section card">
+                <div class="card__header">
+                    <h3>Route Information</h3>
+                </div>
+                <div class="card__body">
+                    <div id="route-details" class="route-content">
+                        <p>Complete the pathfinding to see detailed route information</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <p>&copy; 2025 Jharkhand Tourism - Powered by Smart Route Planning</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

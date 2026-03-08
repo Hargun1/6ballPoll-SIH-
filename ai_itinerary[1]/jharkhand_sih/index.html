@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Saarthi - Jharkhand Travel Companion</title>
+	<meta name="description" content="Your intelligent travel companion for Jharkhand: AI-powered itinerary planning, cultural insights, and seamless journey discovery.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<header class="app-header">
+		<div class="brand">
+			<div class="brand-text">
+				<h1 data-en="Saarthi" data-hi="सारथी">Saarthi</h1>
+				<p class="tagline" data-en="Your Intelligent Travel Companion" data-hi="आपका बुद्धिमान यात्रा साथी">Your Intelligent Travel Companion</p>
+			</div>
+		</div>
+		<nav class="app-nav">
+			<div class="mode-toggle">
+				<span class="toggle-label" data-en="Offline" data-hi="ऑफलाइन">Offline</span>
+				<label class="toggle">
+					<input type="checkbox" id="offline-mode">
+					<span class="slider"></span>
+				</label>
+				<span class="toggle-label" data-en="AI" data-hi="एआई">AI</span>
+			</div>
+			<button id="lang-toggle" class="btn ghost" aria-label="Switch language">HI</button>
+			<button id="open-settings" class="btn ghost" aria-label="Open settings" data-en="Settings" data-hi="सेटिंग्स">Settings</button>
+			<a class="btn ghost" href="#about" data-en="About" data-hi="जानकारी">About</a>
+		</nav>
+	</header>
+
+	<main>
+		<section class="hero">
+			<div class="hero-copy">
+				<h2 id="hero-title" data-en="Plan meaningful journeys across Jharkhand" data-hi="झारखंड में सार्थक यात्राओं की योजना बनाएं">Plan meaningful journeys across Jharkhand</h2>
+				<p id="hero-sub" data-en="Create a smart, culturally rich itinerary tailored to your interests." data-hi="अपनी रुचियों के अनुसार एक स्मार्ट, सांस्कृतिक रूप से समृद्ध यात्रा योजना बनाएं।">Create a smart, culturally rich itinerary tailored to your interests.</p>
+				<div class="hero-cta">
+					<a href="#planner" class="btn primary" data-en="Start Planning" data-hi="योजना बनाना शुरू करें">Start Planning</a>
+				</div>
+			</div>
+			<div class="hero-art" aria-hidden="true">
+				<div class="dot one"></div>
+				<div class="dot two"></div>
+				<div class="frame"></div>
+				<div class="map"><div class="mask"></div></div>
+			</div>
+		</section>
+
+		<section id="planner" class="planner">
+			<form id="planner-form" class="panel" autocomplete="off">
+				<div class="form-grid">
+					<label>
+						<span id="lbl-days" data-en="Trip length (days)" data-hi="यात्रा अवधि (दिन)">Trip length (days)</span>
+						<input type="number" id="days" min="1" max="14" value="3" required>
+					</label>
+					<label>
+						<span id="lbl-start" data-en="Start city" data-hi="शुरुआती शहर">Start city</span>
+						<select id="startCity">
+							<option value="Ranchi" data-en="Ranchi" data-hi="रांची">Ranchi</option>
+							<option value="Jamshedpur" data-en="Jamshedpur" data-hi="जमशेदपुर">Jamshedpur</option>
+							<option value="Dhanbad" data-en="Dhanbad" data-hi="धनबाद">Dhanbad</option>
+							<option value="Bokaro" data-en="Bokaro" data-hi="बोकारो">Bokaro</option>
+							<option value="Deoghar" data-en="Deoghar" data-hi="देवघर">Deoghar</option>
+							<option value="Hazaribagh" data-en="Hazaribagh" data-hi="हजारीबाग">Hazaribagh</option>
+							<option value="Giridih" data-en="Giridih" data-hi="गिरीडीह">Giridih</option>
+							<option value="Dumka" data-en="Dumka" data-hi="दुमका">Dumka</option>
+							<option value="Palamu" data-en="Palamu" data-hi="पलामू">Palamu</option>
+							<option value="Latehar" data-en="Latehar" data-hi="लातेहार">Latehar</option>
+							<option value="Netarhat" data-en="Netarhat" data-hi="नेतरहाट">Netarhat</option>
+							<option value="Patratu" data-en="Patratu" data-hi="पतरातू">Patratu</option>
+							<option value="Khunti" data-en="Khunti" data-hi="खूंटी">Khunti</option>
+						</select>
+					</label>
+					<label>
+						<span id="lbl-date" data-en="Start date" data-hi="तारीख">Start date</span>
+						<input type="date" id="startDate">
+					</label>
+					<label>
+						<span id="lbl-budget" data-en="Budget" data-hi="बजट">Budget</span>
+						<select id="budget">
+							<option value="economy" data-en="Economy" data-hi="किफायती">Economy</option>
+							<option value="standard" selected data-en="Standard" data-hi="मानक">Standard</option>
+							<option value="premium" data-en="Premium" data-hi="प्रीमियम">Premium</option>
+						</select>
+					</label>
+					<label>
+						<span id="lbl-pace" data-en="Pace" data-hi="गति">Pace</span>
+						<select id="pace">
+							<option value="relaxed" data-en="Relaxed" data-hi="आरामदायक">Relaxed</option>
+							<option value="balanced" selected data-en="Balanced" data-hi="संतुलित">Balanced</option>
+							<option value="fast" data-en="Fast" data-hi="तेज़">Fast</option>
+						</select>
+					</label>
+					<label>
+						<span id="lbl-companions" data-en="Companions" data-hi="साथी">Companions</span>
+						<select id="companions">
+							<option value="solo" data-en="Solo" data-hi="अकेले">Solo</option>
+							<option value="couple" data-en="Couple" data-hi="जोड़ी">Couple</option>
+							<option value="family" data-en="Family" data-hi="परिवार">Family</option>
+							<option value="group" data-en="Group" data-hi="समूह">Group</option>
+						</select>
+					</label>
+				</div>
+
+				<fieldset class="interests">
+					<legend id="lbl-interests" data-en="Interests" data-hi="रुचियाँ">Interests</legend>
+					<label><input type="checkbox" value="nature" checked> <span data-en="Nature" data-hi="प्रकृति">Nature</span></label>
+					<label><input type="checkbox" value="waterfalls" checked> <span data-en="Waterfalls" data-hi="झरने">Waterfalls</span></label>
+					<label><input type="checkbox" value="wildlife"> <span data-en="Wildlife" data-hi="वन्यजीव">Wildlife</span></label>
+					<label><input type="checkbox" value="heritage" checked> <span data-en="Heritage" data-hi="विरासत">Heritage</span></label>
+					<label><input type="checkbox" value="spiritual" checked> <span data-en="Spiritual" data-hi="आध्यात्मिक">Spiritual</span></label>
+					<label><input type="checkbox" value="adventure"> <span data-en="Adventure" data-hi="रोमांच">Adventure</span></label>
+					<label><input type="checkbox" value="culture" checked> <span data-en="Culture" data-hi="संस्कृति">Culture</span></label>
+				</fieldset>
+
+				<div class="actions">
+					<button type="submit" class="btn primary" id="btn-generate" data-en="Generate Itinerary" data-hi="यात्रा योजना बनाएं">Generate Itinerary</button>
+					<button type="button" class="btn" id="btn-geolocate" data-en="Use My Location" data-hi="मेरी लोकेशन">Use My Location</button>
+					<button type="button" class="btn" id="btn-reset" data-en="Reset" data-hi="रीसेट">Reset</button>
+				</div>
+			</form>
+
+			<section id="output" class="output">
+				<div class="output-header">
+					<div class="output-actions">
+						<button class="btn" id="btn-save" data-en="Save" data-hi="सेव करें">Save</button>
+						<button class="btn" id="btn-load" data-en="Load" data-hi="लोड करें">Load</button>
+						<button class="btn" id="btn-print" data-en="Export / Print" data-hi="एक्सपोर्ट / प्रिंट">Export / Print</button>
+					</div>
+					<div class="mode-indicator">
+						<span id="mode-text" data-en="Offline Mode" data-hi="ऑफलाइन मोड">Offline Mode</span>
+					</div>
+				</div>
+				<div class="output-content">
+					<div id="itinerary" class="itinerary-main"></div>
+					<aside id="nearby" class="panel nearby-panel"></aside>
+				</div>
+			</section>
+		</section>
+
+		<section id="about" class="about panel">
+			<h3 data-en="About" data-hi="जानकारी">About</h3>
+			<p data-en="This planner uses a heuristic engine to arrange Jharkhand points of interest by your interests, proximity, and timing. No API key is required. Optional AI and maps can be added later." data-hi="यह प्लानर आपकी रुचियों, निकटता और समय के अनुसार झारखंड के दर्शनीय स्थलों को व्यवस्थित करने के लिए एक ह्यूरिस्टिक इंजन का उपयोग करता है। किसी API कुंजी की आवश्यकता नहीं है। वैकल्पिक AI और मानचित्र बाद में जोड़े जा सकते हैं।">This planner uses a heuristic engine to arrange Jharkhand points of interest by your interests, proximity, and timing. No API key is required. Optional AI and maps can be added later.</p>
+		</section>
+	</main>
+
+	<dialog id="settings-dialog">
+		<form method="dialog" class="panel">
+			<h3 data-en="Settings" data-hi="सेटिंग्स">Settings</h3>
+			<label>
+				<span data-en="AI Provider" data-hi="AI प्रदाता">AI Provider</span>
+				<select id="ai-provider">
+					<option value="none" selected data-en="None (built-in)" data-hi="कोई नहीं (अंतर्निहित)">None (built-in)</option>
+					<option value="openai" data-en="OpenAI-compatible (OpenRouter)" data-hi="OpenAI-संगत (OpenRouter)">OpenAI-compatible (OpenRouter)</option>
+					<option value="anthropic" data-en="Anthropic" data-hi="Anthropic">Anthropic</option>
+				</select>
+			</label>
+			<label>
+				<span data-en="API Key" data-hi="API कुंजी">API Key</span>
+				<input id="api-key" type="password" placeholder="Key is pre-configured (or paste custom key)">
+			</label>
+			<details>
+				<summary data-en="Advanced" data-hi="उन्नत">Advanced</summary>
+				<div class="actions" style="margin-top:10px;">
+					<button type="button" class="btn ghost" id="btn-copy-json" data-en="Copy data (JSON)" data-hi="डेटा कॉपी करें (JSON)">Copy data (JSON)</button>
+				</div>
+			</details>
+			<menu>
+				<button value="cancel" class="btn" data-en="Close" data-hi="बंद करें">Close</button>
+				<button id="save-settings" value="default" class="btn primary" data-en="Save" data-hi="सेव करें">Save</button>
+			</menu>
+		</form>
+	</dialog>
+
+	<footer class="footer">
+		<small>© <span id="year"></span> <span data-en="Jharkhand Tourism (Prototype)" data-hi="झारखंड पर्यटन (प्रोटोटाइप)">Jharkhand Tourism (Prototype)</span></small>
+	</footer>
+
+	<script src="app.js"></script>
+	<script>
+		document.getElementById('year').textContent = new Date().getFullYear();
+	</script>
+
+<script src='/6BallPool/6BallPoolHack/theme/theme.js'></script>
+</body>
+</html>

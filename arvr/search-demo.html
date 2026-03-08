@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Demo - Jharkhand Tourism</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #080c14;
+      color: #ffb740;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.5rem;
+    }
+
+    .search-demo {
+      background: rgba(255, 183, 64, 0.1);
+      border: 2px solid #ffb740;
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .search-container {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 15px 20px;
+      border: 2px solid #ffb740;
+      border-radius: 25px;
+      background: rgba(8, 12, 20, 0.9);
+      color: #ffb740;
+      font-size: 1.1rem;
+      min-width: 300px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: rgba(255, 183, 64, 0.7);
+    }
+
+    .search-button {
+      padding: 15px 30px;
+      background: linear-gradient(45deg, #ffb740, #ffc966);
+      color: #080c14;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .search-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 183, 64, 0.4);
+    }
+
+    .demo-queries {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .demo-query {
+      padding: 10px 15px;
+      background: rgba(255, 183, 64, 0.1);
+      border: 1px solid #ffb740;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .demo-query:hover {
+      background: rgba(255, 183, 64, 0.2);
+      transform: scale(1.05);
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .result-card {
+      background: rgba(8, 12, 20, 0.9);
+      border: 2px solid #ffb740;
+      border-radius: 15px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .result-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(255, 183, 64, 0.3);
+    }
+
+    .result-image {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .result-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #ffb740;
+    }
+
+    .result-description {
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      font-size: 0.8rem;
+    }
+
+    .result-location, .result-category {
+      background: rgba(255, 183, 64, 0.1);
+      padding: 4px 8px;
+      border-radius: 12px;
+    }
+
+    .api-badge {
+      background: linear-gradient(45deg, #00ff88, #00cc6a);
+      color: #080c14;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+
+    .vr-button {
+      display: inline-block;
+      padding: 10px 20px;
+      background: linear-gradient(45deg, #ffb740, #ffc966);
+      color: #080c14;
+      text-decoration: none;
+      border-radius: 20px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      text-align: center;
+      width: 100%;
+    }
+
+    .vr-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 183, 64, 0.4);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255, 183, 64, 0.3);
+      border-top: 4px solid #ffb740;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .instructions {
+      background: rgba(255, 183, 64, 0.1);
+      border: 2px solid #ffb740;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .instructions h3 {
+      margin-bottom: 15px;
+      color: #ffb740;
+    }
+
+    .instructions ol {
+      margin-left: 20px;
+    }
+
+    .instructions li {
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .search-container {
+        flex-direction: column;
+      }
+      
+      .search-input {
+        min-width: 100%;
+      }
+      
+      .demo-queries {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 Search Demo - Jharkhand Tourism</h1>
+    
+    <div class="instructions">
+      <h3>How to Search for Any Tourist Destination:</h3>
+      <ol>
+        <li><strong>Type any destination name</strong> (e.g., "Dassam Falls", "Jagannath Temple", "Hazaribagh")</li>
+        <li><strong>Click search or press Enter</strong> to find destinations</li>
+        <li><strong>API results</strong> will show with "🌐 LIVE" badge</li>
+        <li><strong>Click "Enter Virtual Tour"</strong> to experience 360° VR</li>
+        <li><strong>Each destination has 3 VR locations</strong> with different views</li>
+      </ol>
+    </div>
+
+    <div class="search-demo">
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search for any tourist destination (e.g., Dassam Falls, Jagannath Temple, Hazaribagh)" class="search-input">
+        <button onclick="searchDestinations()" class="search-button">Search</button>
+      </div>
+
+      <div class="demo-queries">
+        <div class="demo-query" onclick="searchFor('Dassam Falls')">Dassam Falls</div>
+        <div class="demo-query" onclick="searchFor('Jagannath Temple')">Jagannath Temple</div>
+        <div class="demo-query" onclick="searchFor('Hazaribagh')">Hazaribagh</div>
+        <div class="demo-query" onclick="searchFor('Ranchi')">Ranchi</div>
+        <div class="demo-query" onclick="searchFor('Jamshedpur')">Jamshedpur</div>
+        <div class="demo-query" onclick="searchFor('Bokaro')">Bokaro</div>
+        <div class="demo-query" onclick="searchFor('Deoghar')">Deoghar</div>
+        <div class="demo-query" onclick="searchFor('temple')">Temples</div>
+        <div class="demo-query" onclick="searchFor('waterfall')">Waterfalls</div>
+        <div class="demo-query" onclick="searchFor('park')">Parks</div>
+      </div>
+    </div>
+
+    <div class="loading" id="loadingIndicator" style="display: none;">
+      <div class="loading-spinner"></div>
+      <p>Searching destinations...</p>
+    </div>
+
+    <div class="results" id="resultsContainer">
+      <!-- Results will be displayed here -->
+    </div>
+  </div>
+
+  <!-- Include the destinations data and API -->
+  <script src="destinations-data.js"></script>
+  
+  <script>
+    // Initialize API
+    const tourismAPI = new TourismAPI();
+
+    // Search destinations
+    async function searchDestinations() {
+      const query = document.getElementById('searchInput').value.trim();
+      if (!query) {
+        alert('Please enter a search term');
+        return;
+      }
+
+      showLoading(true);
+      try {
+        const results = await tourismAPI.searchDestinations(query);
+        displayResults(results);
+      } catch (error) {
+        console.error('Search error:', error);
+        displayError('Search failed. Please try again.');
+      } finally {
+        showLoading(false);
+      }
+    }
+
+    // Search for specific query
+    function searchFor(query) {
+      document.getElementById('searchInput').value = query;
+      searchDestinations();
+    }
+
+    // Display search results
+    function displayResults(results) {
+      const container = document.getElementById('resultsContainer');
+      
+      if (results.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: rgba(255, 183, 64, 0.1); border-radius: 15px; border: 2px solid #ffb740;">
+            <h3>No destinations found</h3>
+            <p>Try searching for a different term or check your spelling.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = results.map(destination => `
+        <div class="result-card">
+          <img src="${destination.image}" alt="${destination.name}" class="result-image" onerror="this.src='https://via.placeholder.com/300x150/080c14/ffb740?text=${encodeURIComponent(destination.name)}'">
+          <h3 class="result-title">${destination.name}</h3>
+          <p class="result-description">${destination.description}</p>
+          <div class="result-meta">
+            <span class="result-location">📍 ${destination.location}</span>
+            <span class="result-category">🏷️ ${destination.category.replace('-', ' ').toUpperCase()}</span>
+            ${destination.isFromAPI ? '<span class="api-badge">🌐 LIVE</span>' : ''}
+          </div>
+          <a href="${destination.isFromAPI ? `dynamic-vr.html?id=${destination.id}` : destination.vrPage}" class="vr-button">Enter Virtual Tour</a>
+        </div>
+      `).join('');
+    }
+
+    // Display error message
+    function displayError(message) {
+      const container = document.getElementById('resultsContainer');
+      container.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: rgba(255, 107, 107, 0.1); border-radius: 15px; border: 2px solid #ff6b6b;">
+          <h3>⚠️ Error</h3>
+          <p>${message}</p>
+        </div>
+      `;
+    }
+
+    // Show/hide loading indicator
+    function showLoading(show) {
+      const loading = document.getElementById('loadingIndicator');
+      const results = document.getElementById('resultsContainer');
+      
+      if (show) {
+        loading.style.display = 'block';
+        results.style.display = 'none';
+      } else {
+        loading.style.display = 'none';
+        results.style.display = 'grid';
+      }
+    }
+
+    // Add enter key support
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        searchDestinations();
+      }
+    });
+
+    // Load some initial results on page load
+    document.addEventListener('DOMContentLoaded', async function() {
+      showLoading(true);
+      try {
+        const results = await tourismAPI.getDestinations();
+        displayResults(results.slice(0, 6)); // Show first 6 destinations
+      } catch (error) {
+        console.error('Error loading initial destinations:', error);
+      } finally {
+        showLoading(false);
+      }
+    });
+  </script>
+
+<script src='/6BallPool/6BallPoolHack/theme/theme.js'></script>
+</body>
+</html>
